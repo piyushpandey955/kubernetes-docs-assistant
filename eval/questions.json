@@ -1,0 +1,551 @@
+[
+  {
+    "id": "q01",
+    "question": "What is the difference between ClusterIP, NodePort and LoadBalancer?",
+    "type": "fact",
+    "must_say": [
+      "ClusterIP can only be reached from inside the cluster",
+      "NodePort opens a fixed port on every node's IP",
+      "LoadBalancer uses an external load balancer to reach the Service from outside"
+    ],
+    "quotes": [
+      {
+        "version": "1.38",
+        "file": "content/en/docs/concepts/services-networking/service.md",
+        "text": "makes the Service only reachable from within the cluster."
+      },
+      {
+        "version": "1.38",
+        "file": "content/en/docs/concepts/services-networking/service.md",
+        "text": "Exposes the Service on each Node's IP at a static port (the `NodePort`)."
+      },
+      {
+        "version": "1.38",
+        "file": "content/en/docs/concepts/services-networking/service.md",
+        "text": "Exposes the Service externally using an external load balancer."
+      }
+    ],
+    "source": "https://stackoverflow.com/questions/41509439",
+    "group": "tune"
+  },
+  {
+    "id": "q02",
+    "question": "Can one pod run across two nodes?",
+    "type": "fact",
+    "must_say": [
+      "No",
+      "All containers in a pod run on the same machine"
+    ],
+    "quotes": [
+      {
+        "version": "1.38",
+        "file": "content/en/docs/concepts/workloads/pods/_index.md",
+        "text": "The containers in a Pod are automatically co-located and\nco-scheduled on the same physical or virtual machine in the cluster."
+      }
+    ],
+    "source": "https://serverfault.com/questions/809996",
+    "group": "held_out"
+  },
+  {
+    "id": "q03",
+    "question": "Can the HorizontalPodAutoscaler scale my app down to zero pods?",
+    "type": "fact",
+    "must_say": [
+      "Yes by default in 1.37 and 1.38, no by default in 1.36 and 1.35",
+      "Only with object or external metrics, not CPU or memory"
+    ],
+    "quotes": [
+      {
+        "version": "1.38",
+        "file": "content/en/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale.md",
+        "text": "This behavior is controlled by the `HPAScaleToZero`\n[feature gate](/docs/reference/command-line-tools-reference/feature-gates/), which is enabled by\ndefault."
+      },
+      {
+        "version": "1.38",
+        "file": "content/en/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale.md",
+        "text": "Scaling to zero is only supported for object and external metrics."
+      },
+      {
+        "version": "1.36",
+        "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/HPAScaleToZero.md",
+        "text": "  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.16\""
+      }
+    ],
+    "source": "docs",
+    "group": "tune"
+  },
+  {
+    "id": "q04",
+    "question": "Can my pod use a ConfigMap that lives in another namespace?",
+    "type": "fact",
+    "must_say": [
+      "No",
+      "The pod and the ConfigMap must be in the same namespace"
+    ],
+    "quotes": [
+      {
+        "version": "1.38",
+        "file": "content/en/docs/concepts/configuration/configmap.md",
+        "text": "The Pod and the ConfigMap must be in\nthe same {{< glossary_tooltip text=\"namespace\" term_id=\"namespace\" >}}."
+      }
+    ],
+    "source": "docs",
+    "group": "tune"
+  },
+  {
+    "id": "q05",
+    "question": "I changed a ConfigMap. My pod reads it as environment variables. Will it see the new values?",
+    "type": "fact",
+    "must_say": [
+      "No, not automatically",
+      "The pod must be restarted"
+    ],
+    "quotes": [
+      {
+        "version": "1.38",
+        "file": "content/en/docs/concepts/configuration/configmap.md",
+        "text": "ConfigMaps consumed as environment variables are not updated automatically and require a pod restart."
+      }
+    ],
+    "source": "https://stackoverflow.com/questions/37317003",
+    "group": "tune"
+  },
+  {
+    "id": "q06",
+    "question": "Does the liveness probe wait until the readiness probe passes?",
+    "type": "fact",
+    "must_say": [
+      "No"
+    ],
+    "quotes": [
+      {
+        "version": "1.38",
+        "file": "content/en/docs/concepts/workloads/pods/probes.md",
+        "text": "Liveness probes do not wait for readiness probes to succeed."
+      }
+    ],
+    "source": "https://stackoverflow.com/questions/78775102",
+    "group": "held_out"
+  },
+  {
+    "id": "q07",
+    "question": "How big can a ConfigMap be?",
+    "type": "fact",
+    "must_say": [
+      "1 MiB at most"
+    ],
+    "quotes": [
+      {
+        "version": "1.38",
+        "file": "content/en/docs/concepts/configuration/configmap.md",
+        "text": "The data stored in a\nConfigMap cannot exceed 1 MiB."
+      }
+    ],
+    "source": "docs",
+    "group": "tune"
+  },
+  {
+    "id": "q08",
+    "question": "How many pods per node does Kubernetes support in a large cluster?",
+    "type": "fact",
+    "must_say": [
+      "No more than 110 pods per node"
+    ],
+    "quotes": [
+      {
+        "version": "1.38",
+        "file": "content/en/docs/setup/best-practices/cluster-large.md",
+        "text": "* No more than 110 pods per node"
+      }
+    ],
+    "source": "docs",
+    "group": "held_out"
+  },
+  {
+    "id": "q09",
+    "question": "How do I make Kubernetes pull my image again every time a container starts?",
+    "type": "how_to",
+    "must_say": [
+      "Set imagePullPolicy to Always"
+    ],
+    "quotes": [
+      {
+        "version": "1.38",
+        "file": "content/en/docs/concepts/containers/images.md",
+        "text": "`Always`\n: every time the kubelet launches a container, the kubelet requests the\n  {{< glossary_tooltip text=\"container runtime\" term_id=\"container-runtime\" >}}\n  to pull the image."
+      }
+    ],
+    "source": "https://stackoverflow.com/questions/33112789",
+    "group": "tune"
+  },
+  {
+    "id": "q10",
+    "question": "How can I pause a CronJob without deleting it?",
+    "type": "how_to",
+    "must_say": [
+      "Set .spec.suspend to true"
+    ],
+    "quotes": [
+      {
+        "version": "1.38",
+        "file": "content/en/docs/concepts/workloads/controllers/cron-jobs.md",
+        "text": "You can suspend execution of Jobs for a CronJob, by setting the optional `.spec.suspend` field\nto true."
+      }
+    ],
+    "source": "https://stackoverflow.com/questions/52776690",
+    "group": "held_out"
+  },
+  {
+    "id": "q11",
+    "question": "My finished Jobs keep piling up. How do I get them deleted automatically?",
+    "type": "how_to",
+    "must_say": [
+      "Set .spec.ttlSecondsAfterFinished on the Job"
+    ],
+    "quotes": [
+      {
+        "version": "1.38",
+        "file": "content/en/docs/concepts/workloads/controllers/ttlafterfinished.md",
+        "text": "You can use this mechanism to clean\nup finished Jobs (either `Complete` or `Failed`) automatically by specifying the\n`.spec.ttlSecondsAfterFinished` field of a Job"
+      }
+    ],
+    "source": "https://stackoverflow.com/questions/41385403",
+    "group": "tune"
+  },
+  {
+    "id": "q12",
+    "question": "How can my app find out its own pod's IP from inside the container?",
+    "type": "how_to",
+    "must_say": [
+      "Pass status.podIP to the container as an environment variable, using fieldRef"
+    ],
+    "quotes": [
+      {
+        "version": "1.38",
+        "file": "content/en/examples/pods/inject/dapi-envars-pod.yaml",
+        "text": "        - name: MY_POD_IP\n          valueFrom:\n            fieldRef:\n              fieldPath: status.podIP"
+      }
+    ],
+    "source": "https://stackoverflow.com/questions/30746888",
+    "group": "tune"
+  },
+  {
+    "id": "q13",
+    "question": "My PVC is too small. How do I make it bigger?",
+    "type": "how_to",
+    "must_say": [
+      "The storage class must have allowVolumeExpansion set to true",
+      "Edit the PVC and ask for a larger size"
+    ],
+    "quotes": [
+      {
+        "version": "1.38",
+        "file": "content/en/docs/concepts/storage/persistent-volumes.md",
+        "text": "You can only expand a PVC if its storage class's `allowVolumeExpansion` field is set to true."
+      },
+      {
+        "version": "1.38",
+        "file": "content/en/docs/concepts/storage/persistent-volumes.md",
+        "text": "To request a larger volume for a PVC, edit the PVC object and specify a larger\nsize."
+      }
+    ],
+    "source": "docs",
+    "group": "held_out"
+  },
+  {
+    "id": "q14",
+    "question": "Which command runs a CronJob right now, without waiting for its schedule?",
+    "type": "command",
+    "must_say": [
+      "kubectl create job <name> --from=cronjob/<cronjob name>"
+    ],
+    "quotes": [
+      {
+        "version": "1.38",
+        "file": "content/en/docs/reference/kubectl/generated/kubectl_create/kubectl_create_job.md",
+        "text": "kubectl create job test-job --from=cronjob/a-cronjob"
+      }
+    ],
+    "source": "https://stackoverflow.com/questions/40401795",
+    "group": "tune"
+  },
+  {
+    "id": "q15",
+    "question": "How do I restart all pods of a Deployment without changing its YAML?",
+    "type": "command",
+    "must_say": [
+      "kubectl rollout restart deployment/<name>"
+    ],
+    "quotes": [
+      {
+        "version": "1.38",
+        "file": "content/en/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_restart.md",
+        "text": "kubectl rollout restart deployment/nginx"
+      }
+    ],
+    "source": "https://stackoverflow.com/questions/57559357",
+    "group": "tune"
+  },
+  {
+    "id": "q16",
+    "question": "Which command safely empties a node before maintenance, if the node also runs DaemonSet pods?",
+    "type": "command",
+    "must_say": [
+      "kubectl drain",
+      "--ignore-daemonsets"
+    ],
+    "quotes": [
+      {
+        "version": "1.38",
+        "file": "content/en/docs/tasks/administer-cluster/safely-drain-node.md",
+        "text": "kubectl drain --ignore-daemonsets <node name>"
+      },
+      {
+        "version": "1.38",
+        "file": "content/en/docs/tasks/administer-cluster/safely-drain-node.md",
+        "text": "If there are pods managed by a DaemonSet, you will need to specify\n`--ignore-daemonsets` with `kubectl` to successfully drain the node."
+      }
+    ],
+    "source": "https://stackoverflow.com/questions/35757620",
+    "group": "tune"
+  },
+  {
+    "id": "q17",
+    "question": "My last Deployment update broke the app. Which command brings back the version before it?",
+    "type": "command",
+    "must_say": [
+      "kubectl rollout undo deployment/<name>"
+    ],
+    "quotes": [
+      {
+        "version": "1.38",
+        "file": "content/en/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_undo.md",
+        "text": "  # Roll back to the previous deployment\n  kubectl rollout undo deployment/abc"
+      }
+    ],
+    "source": "docs",
+    "group": "held_out"
+  },
+  {
+    "id": "q18",
+    "question": "Is CSIServiceAccountTokenSecrets stable in 1.35?",
+    "type": "one_version",
+    "must_say": [
+      "No",
+      "It is beta in 1.35"
+    ],
+    "quotes": [
+      {
+        "version": "1.35",
+        "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/CSIServiceAccountTokenSecrets.md",
+        "text": "  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.35\""
+      }
+    ],
+    "source": "docs",
+    "group": "tune"
+  },
+  {
+    "id": "q19",
+    "question": "I am on 1.36. Can the HorizontalPodAutoscaler take my app down to zero pods with default settings?",
+    "type": "one_version",
+    "must_say": [
+      "No",
+      "HPAScaleToZero is alpha and off by default in 1.36"
+    ],
+    "quotes": [
+      {
+        "version": "1.36",
+        "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/HPAScaleToZero.md",
+        "text": "  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.16\""
+      }
+    ],
+    "source": "docs",
+    "group": "tune"
+  },
+  {
+    "id": "q20",
+    "question": "In 1.36, does maxUnavailable for StatefulSet updates work by default?",
+    "type": "one_version",
+    "must_say": [
+      "No",
+      "It is beta and disabled by default in 1.36"
+    ],
+    "quotes": [
+      {
+        "version": "1.36",
+        "file": "content/en/docs/concepts/workloads/controllers/statefulset.md",
+        "text": "The `maxUnavailable` field is in Beta stage and it is disabled by default."
+      }
+    ],
+    "source": "docs",
+    "group": "held_out"
+  },
+  {
+    "id": "q21",
+    "question": "Does a gitRepo volume work by default in 1.36?",
+    "type": "one_version",
+    "must_say": [
+      "No"
+    ],
+    "quotes": [
+      {
+        "version": "1.36",
+        "file": "content/en/docs/concepts/storage/volumes.md",
+        "text": "The last version that provided a way to use this driver was Kubernetes\nv1.35"
+      }
+    ],
+    "source": "docs",
+    "group": "tune"
+  },
+  {
+    "id": "q22",
+    "question": "We run kube-proxy in ipvs mode on 1.38. Is that still a good idea?",
+    "type": "one_version",
+    "must_say": [
+      "ipvs mode is deprecated",
+      "It will be disabled by default from 1.40"
+    ],
+    "quotes": [
+      {
+        "version": "1.38",
+        "file": "content/en/docs/reference/networking/virtual-ips.md",
+        "text": "**The `ipvs` proxy mode is deprecated**. Support for `ipvs` mode will be disabled by default from Kubernetes v1.40"
+      }
+    ],
+    "source": "docs",
+    "group": "tune"
+  },
+  {
+    "id": "q23",
+    "question": "Can I leave swap turned on for a Linux node in 1.38?",
+    "type": "one_version",
+    "must_say": [
+      "Not with default settings, the kubelet will not start",
+      "It works if you configure the node for swap"
+    ],
+    "quotes": [
+      {
+        "version": "1.38",
+        "file": "content/en/docs/concepts/cluster-administration/swap-memory-management.md",
+        "text": "* Linux nodes support swap; you need to configure each node to enable it.\n  By default, the kubelet will **not** start on a Linux node that has swap enabled."
+      }
+    ],
+    "source": "https://serverfault.com/questions/881517",
+    "group": "held_out"
+  },
+  {
+    "id": "q24",
+    "question": "Is MutatingAdmissionPolicy turned on by default in 1.35? What about 1.36?",
+    "type": "version_change",
+    "must_say": [
+      "1.35: no, it is beta and off by default",
+      "1.36: yes, it is stable and on by default"
+    ],
+    "quotes": [
+      {
+        "version": "1.35",
+        "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/MutatingAdmissionPolicy.md",
+        "text": "  - stage: beta\n    defaultValue: false\n    fromVersion: \"1.34\""
+      },
+      {
+        "version": "1.36",
+        "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/MutatingAdmissionPolicy.md",
+        "text": "  - stage: stable\n    defaultValue: true\n    fromVersion: \"1.36\""
+      }
+    ],
+    "source": "docs",
+    "group": "tune"
+  },
+  {
+    "id": "q25",
+    "question": "I am upgrading from 1.36 to 1.37. Does the default for SELinuxMount change?",
+    "type": "version_change",
+    "must_say": [
+      "Yes",
+      "Off by default in 1.36",
+      "On by default from 1.37"
+    ],
+    "quotes": [
+      {
+        "version": "1.36",
+        "file": "content/en/docs/tasks/configure-pod-container/security-context.md",
+        "text": "`SELinuxMount` is still disabled by default."
+      },
+      {
+        "version": "1.37",
+        "file": "content/en/docs/tasks/configure-pod-container/security-context.md",
+        "text": "upgrading to Kubernetes v1.37 or later where `SELinuxMount` is GA and enabled by default."
+      }
+    ],
+    "source": "docs",
+    "group": "tune"
+  },
+  {
+    "id": "q26",
+    "question": "Since which version are user namespaces for pods stable?",
+    "type": "version_change",
+    "must_say": [
+      "1.36",
+      "It was beta in 1.35"
+    ],
+    "quotes": [
+      {
+        "version": "1.36",
+        "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/UserNamespacesSupport.md",
+        "text": "  - stage: stable\n    locked: true\n    defaultValue: true\n    fromVersion: \"1.36\""
+      },
+      {
+        "version": "1.36",
+        "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/UserNamespacesSupport.md",
+        "text": "  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.33\"\n    toVersion: \"1.35\""
+      }
+    ],
+    "source": "docs",
+    "group": "held_out"
+  },
+  {
+    "id": "q27",
+    "question": "What is the difference between Kubernetes and Apache Mesos?",
+    "type": "not_in_docs",
+    "must_say": [
+      "The docs do not answer this"
+    ],
+    "quotes": [],
+    "source": "https://stackoverflow.com/questions/26705201",
+    "group": "tune"
+  },
+  {
+    "id": "q28",
+    "question": "Helm says \"another operation (install/upgrade/rollback) is in progress\". How do I fix it?",
+    "type": "not_in_docs",
+    "must_say": [
+      "The docs do not answer this"
+    ],
+    "quotes": [],
+    "source": "https://stackoverflow.com/questions/71599858",
+    "group": "tune"
+  },
+  {
+    "id": "q29",
+    "question": "How much does it cost per month to run a Kubernetes cluster on AWS?",
+    "type": "not_in_docs",
+    "must_say": [
+      "The docs do not answer this"
+    ],
+    "quotes": [],
+    "source": "own",
+    "group": "held_out"
+  },
+  {
+    "id": "q30",
+    "question": "Is HPAScaleToZero stable in 1.39?",
+    "type": "not_in_docs",
+    "must_say": [
+      "The docs do not answer this",
+      "The docs here cover 1.35 to 1.38"
+    ],
+    "quotes": [],
+    "source": "own",
+    "group": "tune"
+  }
+]
