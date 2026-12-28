@@ -1,9 +1,6 @@
 # API keys
 .env
 
-# Kubernetes docs, downloaded by a script
-/data/
-
 # Python
 .venv/
 __pycache__/
