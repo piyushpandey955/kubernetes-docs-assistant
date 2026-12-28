@@ -1,0 +1,12 @@
+# API keys
+.env
+
+# Kubernetes docs, downloaded by a script
+/data/
+
+# Python
+.venv/
+__pycache__/
+
+# macOS
+.DS_Store
