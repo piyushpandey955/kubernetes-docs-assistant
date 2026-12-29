@@ -1,0 +1,5 @@
+#!/bin/sh
+# Ask the docs a question: ./ask "How big can a ConfigMap be?"
+# Add --stats to also see the time and the tokens it took.
+cd "$(dirname "$0")" || exit 1
+exec uv run --quiet python -m assistant.answer "$@"
