@@ -1,0 +1,1089 @@
+{
+  "q01": [
+    {
+      "point": "The pod and the ConfigMap must be in the same namespace",
+      "proofs": [
+        {
+          "text": "The Pod and the ConfigMap must be in the same {{< glossary_tooltip text=\"namespace\" term_id=\"namespace\" >}}."
+        },
+        {
+          "text": "Pods can only refer to ConfigMaps that are in the same namespace as the Pod."
+        }
+      ]
+    }
+  ],
+  "q02": [
+    {
+      "point": "The liveness probe does not wait for the readiness probe",
+      "proofs": [
+        {
+          "text": "Liveness probes do not wait for readiness probes to succeed."
+        },
+        {
+          "text": "The readiness and liveness probes do not depend on each other to succeed."
+        }
+      ]
+    }
+  ],
+  "q03": [
+    {
+      "point": "1 MiB at most",
+      "proofs": [
+        {
+          "text": "The data stored in a ConfigMap cannot exceed 1 MiB."
+        }
+      ]
+    }
+  ],
+  "q04": [
+    {
+      "point": "No more than 110 pods per node",
+      "proofs": [
+        {
+          "text": "* No more than 110 pods per node"
+        }
+      ]
+    }
+  ],
+  "q07": [
+    {
+      "point": "30 seconds by default",
+      "proofs": [
+        {
+          "text": "A Pod is granted a term to terminate gracefully, which defaults to 30 seconds."
+        },
+        {
+          "text": "with the default grace period (30 seconds)"
+        },
+        {
+          "text": "The default `terminationGracePeriodSeconds` setting is 30 seconds."
+        },
+        {
+          "text": "By default, all deletes are graceful within 30 seconds."
+        },
+        {
+          "text": "value for `terminationGracePeriodSeconds` (30 seconds if not specified)"
+        },
+        {
+          "text": "longer than the expected cleanup time for your process. Defaults to 30 seconds."
+        }
+      ]
+    }
+  ],
+  "q08": [
+    {
+      "point": "Yes, if both pods run on the same node",
+      "proofs": [
+        {
+          "text": "ReadWriteOnce access mode still can allow multiple pods to access (read from or write to) that volume when the pods are running on the same node. For single pod access, please see ReadWriteOncePod."
+        }
+      ]
+    }
+  ],
+  "q09": [
+    {
+      "point": "Set imagePullPolicy to Always",
+      "proofs": [
+        {
+          "text": "`Always` : every time the kubelet launches a container, the kubelet requests the {{< glossary_tooltip text=\"container runtime\" term_id=\"container-runtime\" >}} to pull the image."
+        },
+        {
+          "text": "- Set the `imagePullPolicy` of the container to `Always`."
+        },
+        {
+          "text": "means that kubelet always attempts to pull the latest image."
+        },
+        {
+          "text": "`Always` : every time the kubelet launches a container, the kubelet queries the container image registry",
+          "versions": [
+            "1.35"
+          ]
+        }
+      ]
+    }
+  ],
+  "q10": [
+    {
+      "point": "Pass status.podIP to the container as an environment variable, using fieldRef",
+      "proofs": [
+        {
+          "text": "- name: MY_POD_IP valueFrom: fieldRef: fieldPath: status.podIP"
+        },
+        {
+          "text": "- name: POD_IP valueFrom: fieldRef: fieldPath: status.podIP"
+        }
+      ]
+    }
+  ],
+  "q12": [
+    {
+      "point": "Store the registry login in a Secret",
+      "proofs": [
+        {
+          "text": "kubectl create secret docker-registry regcred --docker-server=<your-registry-server>"
+        },
+        {
+          "text": "The `imagePullSecrets` field in the configuration file specifies that Kubernetes should get the credentials from a Secret named `regcred`."
+        },
+        {
+          "text": "kubectl create secret docker-registry <name>"
+        },
+        {
+          "text": "kubectl create secret docker-registry secret-tiger-docker"
+        },
+        {
+          "text": "kubectl create secret docker-registry myregistrykey"
+        },
+        {
+          "text": "kubectl create secret docker-registry NAME --docker-username=user"
+        },
+        {
+          "text": "type to authenticate with a container registry to pull a private image"
+        },
+        {
+          "text": "You can use an `imagePullSecrets` to pass a Secret that contains a Docker (or other) image registry password to the kubelet."
+        }
+      ]
+    },
+    {
+      "point": "Name that Secret in imagePullSecrets of the pod",
+      "proofs": [
+        {
+          "text": "The `imagePullSecrets` field in the configuration file specifies that Kubernetes should get the credentials from a Secret named `regcred`."
+        },
+        {
+          "text": "you can create pods which reference that secret by adding the `imagePullSecrets` section to a Pod definition"
+        },
+        {
+          "text": "You can use an `imagePullSecrets` to pass a Secret that contains a Docker (or other) image registry password to the kubelet."
+        },
+        {
+          "text": "imagePullSecrets is an optional list of references to secrets in the same namespace to use for pulling any of the images used by this PodSpec."
+        }
+      ]
+    }
+  ],
+  "q13": [
+    {
+      "point": "Add the namespace to the DNS name",
+      "proofs": [
+        {
+          "text": "Access Services in other namespaces by specifying it in the DNS query."
+        },
+        {
+          "text": "In summary, a Pod in the _test_ namespace can successfully resolve either `data.prod` or `data.prod.svc.cluster.local`."
+        },
+        {
+          "text": "If you want to reach across namespaces, you need to use the fully qualified domain name (FQDN)."
+        },
+        {
+          "text": "This entry is of the form `<service-name>.<namespace-name>.svc.cluster.local`"
+        },
+        {
+          "text": "perhaps your Pod and Service are in different Namespaces, try a namespace-qualified name"
+        },
+        {
+          "text": "the DNS query must include the namespace of the service"
+        }
+      ]
+    }
+  ],
+  "q16": [
+    {
+      "point": "kubectl create job with --from=cronjob/<name>",
+      "proofs": [
+        {
+          "text": "kubectl create job test-job --from=cronjob/a-cronjob"
+        },
+        {
+          "text": "When you use `kubectl create job` with the `--from=cronjob/<cronjob-name>` flag to manually create a Job"
+        }
+      ]
+    }
+  ],
+  "q17": [
+    {
+      "point": "kubectl auth can-i list pods --as=system:serviceaccount:... -n ...",
+      "proofs": [
+        {
+          "text": "kubectl auth can-i list pods --as=system:serviceaccount:dev:foo -n prod"
+        },
+        {
+          "text": "kubectl auth can-i list pods \\ --namespace target \\ --as system:serviceaccount:dev:dev-sa"
+        }
+      ]
+    }
+  ],
+  "q18": [
+    {
+      "point": "kubectl drain",
+      "proofs": [
+        {
+          "text": "kubectl drain --ignore-daemonsets"
+        },
+        {
+          "text": "kubectl drain <node-to-drain> --ignore-daemonsets"
+        },
+        {
+          "text": "kubectl drain <node-name> --ignore-daemonsets"
+        },
+        {
+          "text": "kubectl drain <node name> --delete-emptydir-data --force --ignore-daemonsets"
+        },
+        {
+          "text": "kubectl drain <node-name> --force --delete-emptydir-data --ignore-daemonsets"
+        },
+        {
+          "text": "{{.spec.nodeName}}) --ignore-daemonsets --force --delete-emptydir-data"
+        },
+        {
+          "text": "you will need to specify `--ignore-daemonsets` with `kubectl` to successfully drain the node"
+        },
+        {
+          "text": "Drain node in preparation for maintenance"
+        }
+      ]
+    },
+    {
+      "point": "--ignore-daemonsets",
+      "proofs": [
+        {
+          "text": "kubectl drain --ignore-daemonsets"
+        },
+        {
+          "text": "kubectl drain <node-to-drain> --ignore-daemonsets"
+        },
+        {
+          "text": "kubectl drain <node-name> --ignore-daemonsets"
+        },
+        {
+          "text": "kubectl drain <node name> --delete-emptydir-data --force --ignore-daemonsets"
+        },
+        {
+          "text": "kubectl drain <node-name> --force --delete-emptydir-data --ignore-daemonsets"
+        },
+        {
+          "text": "{{.spec.nodeName}}) --ignore-daemonsets --force --delete-emptydir-data"
+        },
+        {
+          "text": "you will need to specify `--ignore-daemonsets` with `kubectl` to successfully drain the node"
+        },
+        {
+          "text": "drain will not proceed without --ignore-daemonsets"
+        }
+      ]
+    }
+  ],
+  "q21": [
+    {
+      "point": "Not updated automatically, the pod must be restarted",
+      "proofs": [
+        {
+          "text": "ConfigMaps consumed as environment variables are not updated automatically and require a pod restart."
+        },
+        {
+          "text": "if you wanted to force an update, you would need to have Kubernetes replace your existing Pods"
+        }
+      ]
+    }
+  ],
+  "q22": [
+    {
+      "point": "Not cleaned up if no TTL is set",
+      "proofs": [
+        {
+          "text": "If the field is unset, this Job won't be cleaned up by the TTL controller after it finishes."
+        },
+        {
+          "text": "If this field is unset, the Job won't be automatically deleted."
+        }
+      ]
+    },
+    {
+      "point": "Set .spec.ttlSecondsAfterFinished",
+      "proofs": [
+        {
+          "text": "You can use this mechanism to clean up finished Jobs (either `Complete` or `Failed`) automatically by specifying the `.spec.ttlSecondsAfterFinished` field of a Job"
+        },
+        {
+          "text": "by specifying the `.spec.ttlSecondsAfterFinished` field of the Job"
+        },
+        {
+          "text": "It is recommended to set `ttlSecondsAfterFinished` field"
+        },
+        {
+          "text": "If this field is set, ttlSecondsAfterFinished after the Job finishes, it is eligible to be automatically deleted."
+        }
+      ]
+    }
+  ],
+  "q23": [
+    {
+      "point": "It used, or tried to use, more memory than its limit",
+      "proofs": [
+        {
+          "text": "`memory` limits are enforced by the kernel with out of memory (OOM) kills. When a container uses more than its `memory` limit, the kernel may terminate it."
+        },
+        {
+          "text": "The `OOMKilled` reason shows that the container tried to use more memory than its limit."
+        },
+        {
+          "text": "If the container tries to allocate more memory than this limit, the Linux kernel out-of-memory subsystem activates"
+        }
+      ]
+    }
+  ],
+  "q25": [
+    {
+      "point": "kubectl logs <pod> --previous",
+      "proofs": [
+        {
+          "text": "kubectl logs ${POD_NAME} -c ${CONTAINER_NAME} --previous"
+        },
+        {
+          "text": "You can use `kubectl logs --previous` to retrieve logs from a previous instantiation of a container."
+        },
+        {
+          "text": "kubectl logs --previous nginx-app-zibvs"
+        },
+        {
+          "text": "kubectl logs my-pod --previous"
+        },
+        {
+          "text": "kubectl logs -p -c ruby web-1"
+        },
+        {
+          "text": "If true, print the logs for the previous instance of the container in a pod if it exists."
+        }
+      ]
+    }
+  ],
+  "q28": [
+    {
+      "point": "Yes, ContainerStopSignals, off by default in 1.37",
+      "proofs": [
+        {
+          "text": "title: ContainerStopSignals content_type: feature_gate _build: list: never render: false stages: - stage: alpha defaultValue: false fromVersion: \"1.33\"",
+          "versions": [
+            "1.37"
+          ]
+        },
+        {
+          "text": "ContainerStopSignals=true|false (ALPHA - default=false)",
+          "versions": [
+            "1.37"
+          ]
+        }
+      ]
+    }
+  ],
+  "q29": [
+    {
+      "point": "ipvs mode is deprecated",
+      "proofs": [
+        {
+          "text": "**The `ipvs` proxy mode is deprecated**. Support for `ipvs` mode will be disabled by default from Kubernetes v1.40",
+          "versions": [
+            "1.38"
+          ]
+        },
+        {
+          "text": "Enable support for the deprecated [`ipvs` proxy mode]",
+          "versions": [
+            "1.38"
+          ]
+        }
+      ]
+    }
+  ],
+  "q31": [
+    {
+      "point": "Yes, stable and on by default in 1.36",
+      "proofs": [
+        {
+          "text": "title: ImageVolume content_type: feature_gate _build: list: never render: false stages: - stage: alpha defaultValue: false fromVersion: \"1.31\" toVersion: \"1.32\" - stage: beta defaultValue: false fromVersion: \"1.33\" toVersion: \"1.34\" - stage: beta defaultValue: true fromVersion: \"1.35\" toVersion: \"1.35\" - stage: stable defaultValue: true fromVersion: \"1.36\"",
+          "versions": [
+            "1.36"
+          ]
+        }
+      ]
+    }
+  ],
+  "q33": [
+    {
+      "point": "Off by default in 1.36",
+      "proofs": [
+        {
+          "text": "`SELinuxMount` is still disabled by default.",
+          "versions": [
+            "1.36"
+          ]
+        },
+        {
+          "text": "title: SELinuxMount content_type: feature_gate _build: list: never render: false stages: - stage: alpha defaultValue: false fromVersion: \"1.30\" toVersion: \"1.32\" - stage: beta defaultValue: false fromVersion: \"1.33\"",
+          "versions": [
+            "1.36"
+          ]
+        },
+        {
+          "text": "title: SELinuxMount content_type: feature_gate _build: list: never render: false stages: - stage: alpha defaultValue: false fromVersion: \"1.30\" toVersion: \"1.32\" - stage: beta defaultValue: false fromVersion: \"1.33\" toVersion: \"1.36\" - stage: stable defaultValue: true fromVersion: \"1.37\"",
+          "versions": [
+            "1.37"
+          ]
+        },
+        {
+          "text": "SELinuxMount=true|false (BETA - default=false)",
+          "versions": [
+            "1.36"
+          ]
+        }
+      ]
+    },
+    {
+      "point": "On by default from 1.37",
+      "proofs": [
+        {
+          "text": "upgrading to Kubernetes v1.37 or later where `SELinuxMount` is GA and enabled by default.",
+          "versions": [
+            "1.37"
+          ]
+        },
+        {
+          "text": "title: SELinuxMount content_type: feature_gate _build: list: never render: false stages: - stage: alpha defaultValue: false fromVersion: \"1.30\" toVersion: \"1.32\" - stage: beta defaultValue: false fromVersion: \"1.33\" toVersion: \"1.36\" - stage: stable defaultValue: true fromVersion: \"1.37\"",
+          "versions": [
+            "1.37"
+          ]
+        }
+      ]
+    }
+  ],
+  "q35": [
+    {
+      "point": "Stable in 1.38",
+      "proofs": [
+        {
+          "text": "title: PodLevelResources content_type: feature_gate _build: list: never render: false stages: - stage: alpha defaultValue: false fromVersion: \"1.32\" toVersion: \"1.33\" - stage: beta defaultValue: true fromVersion: \"1.34\" toVersion: \"1.37\" - stage: stable defaultValue: true locked: true fromVersion: \"1.38\"",
+          "versions": [
+            "1.38"
+          ]
+        }
+      ]
+    }
+  ],
+  "q37": [
+    {
+      "point": "On by default from 1.37",
+      "proofs": [
+        {
+          "text": "This behavior is controlled by the `HPAScaleToZero` [feature gate](/docs/reference/command-line-tools-reference/feature-gates/), which is enabled by default.",
+          "versions": [
+            "1.37",
+            "1.38"
+          ]
+        },
+        {
+          "text": "title: HPAScaleToZero content_type: feature_gate _build: list: never render: false stages: - stage: alpha defaultValue: false fromVersion: \"1.16\" toVersion: \"1.36\" - stage: beta defaultValue: true fromVersion: \"1.37\"",
+          "versions": [
+            "1.37",
+            "1.38"
+          ]
+        },
+        {
+          "text": "HPAScaleToZero=true|false (BETA - default=true)",
+          "versions": [
+            "1.37",
+            "1.38"
+          ]
+        }
+      ]
+    },
+    {
+      "point": "Off by default in 1.35 and 1.36",
+      "proofs": [
+        {
+          "text": "title: HPAScaleToZero content_type: feature_gate _build: list: never render: false stages: - stage: alpha defaultValue: false fromVersion: \"1.16\" toVersion: \"1.36\" - stage: beta defaultValue: true fromVersion: \"1.37\"",
+          "versions": [
+            "1.37",
+            "1.38"
+          ]
+        },
+        {
+          "text": "title: HPAScaleToZero content_type: feature_gate _build: list: never render: false stages: - stage: alpha defaultValue: false fromVersion: \"1.16\"",
+          "versions": [
+            "1.35",
+            "1.36"
+          ]
+        },
+        {
+          "text": "HPAScaleToZero=true|false (ALPHA - default=false)",
+          "versions": [
+            "1.35",
+            "1.36"
+          ]
+        }
+      ]
+    },
+    {
+      "point": "Only with object, custom or external metrics",
+      "proofs": [
+        {
+          "text": "Scaling to zero is only supported for object and external metrics."
+        },
+        {
+          "text": "resources when using custom or external metrics."
+        },
+        {
+          "text": "is enabled and at least one Object or External metric is configured."
+        },
+        {
+          "text": "requires at least one object or external metric to be configured"
+        }
+      ]
+    }
+  ],
+  "q38": [
+    {
+      "point": "No in 1.35",
+      "proofs": [
+        {
+          "text": "title: MutatingAdmissionPolicy content_type: feature_gate _build: list: never render: false stages: - stage: alpha defaultValue: false fromVersion: \"1.30\" toVersion: \"1.33\" - stage: beta defaultValue: false fromVersion: \"1.34\"",
+          "versions": [
+            "1.35"
+          ]
+        },
+        {
+          "text": "title: MutatingAdmissionPolicy content_type: feature_gate _build: list: never render: false stages: - stage: alpha defaultValue: false fromVersion: \"1.30\" toVersion: \"1.33\" - stage: beta defaultValue: false fromVersion: \"1.34\" toVersion: \"1.35\" - stage: stable defaultValue: true fromVersion: \"1.36\"",
+          "versions": [
+            "1.36",
+            "1.37",
+            "1.38"
+          ]
+        },
+        {
+          "text": "enable the `MutatingAdmissionPolicy` feature gate (which is off by default)",
+          "versions": [
+            "1.35"
+          ]
+        },
+        {
+          "text": "MutatingAdmissionPolicy=true|false (BETA - default=false)",
+          "versions": [
+            "1.35"
+          ]
+        }
+      ]
+    },
+    {
+      "point": "Yes from 1.36",
+      "proofs": [
+        {
+          "text": "title: MutatingAdmissionPolicy content_type: feature_gate _build: list: never render: false stages: - stage: alpha defaultValue: false fromVersion: \"1.30\" toVersion: \"1.33\" - stage: beta defaultValue: false fromVersion: \"1.34\" toVersion: \"1.35\" - stage: stable defaultValue: true fromVersion: \"1.36\"",
+          "versions": [
+            "1.36",
+            "1.37",
+            "1.38"
+          ]
+        }
+      ]
+    }
+  ],
+  "q40": [
+    {
+      "point": "In 1.35 only after turning on a feature gate",
+      "proofs": [
+        {
+          "text": "You can use this deprecated storage plugin in your cluster if you explicitly enable the `GitRepoVolumeDriver` [feature gate](/docs/reference/command-line-tools-reference/feature-gates/).",
+          "versions": [
+            "1.35"
+          ]
+        },
+        {
+          "text": "title: GitRepoVolumeDriver content_type: feature_gate _build: list: never render: false stages: - stage: deprecated defaultValue: false fromVersion: \"1.33\"",
+          "versions": [
+            "1.35"
+          ]
+        }
+      ]
+    },
+    {
+      "point": "Not from 1.36 on",
+      "proofs": [
+        {
+          "text": "does *not* include the `gitRepo` volume driver. The last version that provided a way to use this driver was Kubernetes v1.35",
+          "versions": [
+            "1.36",
+            "1.37",
+            "1.38"
+          ]
+        }
+      ]
+    }
+  ],
+  "q42": [
+    {
+      "point": "ClusterIP: only from inside the cluster",
+      "proofs": [
+        {
+          "text": "makes the Service only reachable from within the cluster."
+        },
+        {
+          "text": "means a service will only be accessible inside the cluster, via the cluster IP"
+        },
+        {
+          "text": "This type makes the Service only reachable from within the cluster."
+        }
+      ]
+    },
+    {
+      "point": "NodePort: a port on every node",
+      "proofs": [
+        {
+          "text": "Exposes the Service on each Node's IP at a static port (the `NodePort`)."
+        },
+        {
+          "text": "means a service will be exposed on one port of every node"
+        },
+        {
+          "text": "builds on ClusterIP and allocates a port on every node"
+        },
+        {
+          "text": "Exposes the Service on the same port of each selected Node in the cluster using NAT."
+        }
+      ]
+    },
+    {
+      "point": "LoadBalancer: an external load balancer",
+      "proofs": [
+        {
+          "text": "Exposes the Service externally using an external load balancer."
+        },
+        {
+          "text": "means a service will be exposed via an external load balancer"
+        },
+        {
+          "text": "builds on NodePort and creates an external load-balancer"
+        },
+        {
+          "text": "Creates an external load balancer in the current cloud (if supported) and assigns a fixed, external IP to the Service."
+        },
+        {
+          "text": "On cloud providers which support external load balancers, setting the `type` field to `LoadBalancer` provisions a load balancer for your Service."
+        }
+      ]
+    }
+  ],
+  "q43": [
+    {
+      "point": "Init containers run to completion before the app starts",
+      "proofs": [
+        {
+          "text": "which are run before the app containers are started. Init containers are exactly like regular containers, except: * Init containers always run to completion."
+        },
+        {
+          "text": "Init containers run and complete their tasks before the main application container starts."
+        },
+        {
+          "text": "must run to completion before any app containers can start"
+        },
+        {
+          "text": "init containers run and complete before the app containers are started"
+        },
+        {
+          "text": "init containers complete before the Pod's main (application) containers start up"
+        },
+        {
+          "text": "Because init containers run to completion before any app containers start"
+        },
+        {
+          "text": "The init container runs to completion before the application container starts"
+        },
+        {
+          "text": "the main container does not start until all the init containers have successfully completed"
+        }
+      ]
+    },
+    {
+      "point": "Sidecar containers keep running next to the app",
+      "proofs": [
+        {
+          "text": "start and remain running during the entire life of the Pod."
+        },
+        {
+          "text": "Sidecar containers run concurrently with the main application container."
+        },
+        {
+          "text": "sidecar containers remain running after Pod startup"
+        },
+        {
+          "text": "sidecar containers continue running during a Pod's lifetime"
+        },
+        {
+          "text": "sidecar containers continue running after Pod startup"
+        },
+        {
+          "text": "start up before the main application Pod and remain running until the Pod is shut down"
+        },
+        {
+          "text": "Sidecar containers remain running throughout the Pod's lifetime"
+        }
+      ]
+    }
+  ],
+  "q51": [
+    {
+      "point": "One cause or fix from the docs",
+      "proofs": [
+        {
+          "text": "This typically happens if the Pod has a [finalizer](/docs/concepts/overview/working-with-objects/finalizers/) and there is an [admission webhook](/docs/reference/access-authn-authz/extensible-admission-controllers/) installed in the cluster that prevents the control plane from removing the finalizer."
+        },
+        {
+          "text": "The Pods running on an unreachable Node enter the 'Terminating' or 'Unknown' state after a [timeout](/docs/concepts/architecture/nodes/#condition)."
+        },
+        {
+          "text": "kubectl delete pods <pod> --grace-period=0 --force"
+        },
+        {
+          "text": "these pods will be stuck in terminating status on the shutdown node forever"
+        },
+        {
+          "text": "you may need to manually intervene to forcefully delete the pods from the apiserver"
+        },
+        {
+          "text": "`--force` along with `--grace-period=0` in order to perform force deletions"
+        }
+      ]
+    }
+  ],
+  "q52": [
+    {
+      "point": "create makes a new object",
+      "proofs": [
+        {
+          "text": "Create a resource from a file or from stdin."
+        },
+        {
+          "text": "You can use `kubectl create -f` to create an object from a configuration file."
+        },
+        {
+          "text": "Create the objects defined in a configuration file:"
+        }
+      ]
+    },
+    {
+      "point": "apply creates the object or updates it",
+      "proofs": [
+        {
+          "text": "This resource will be created if it doesn't exist yet."
+        },
+        {
+          "text": "Process all object configuration files in the `configs` directory, and create or patch the live objects."
+        },
+        {
+          "text": "You can use `kubectl apply` to create or update resources."
+        },
+        {
+          "text": "It creates and updates resources in a cluster through running `kubectl apply`."
+        },
+        {
+          "text": "use `kubectl apply` to update all objects defined in a directory, even if those objects already exist"
+        }
+      ]
+    }
+  ],
+  "q53": [
+    {
+      "point": "Ingress: HTTP and HTTPS routes to Services",
+      "proofs": [
+        {
+          "text": "exposes HTTP and HTTPS routes from outside the cluster to"
+        },
+        {
+          "text": "Ingress resource only supports rules for directing HTTP(S) traffic."
+        }
+      ]
+    },
+    {
+      "point": "LoadBalancer Service: an external load balancer",
+      "proofs": [
+        {
+          "text": "Exposes the Service externally using an external load balancer."
+        },
+        {
+          "text": "means a service will be exposed via an external load balancer"
+        },
+        {
+          "text": "builds on NodePort and creates an external load-balancer"
+        },
+        {
+          "text": "Creates an external load balancer in the current cloud (if supported) and assigns a fixed, external IP to the Service."
+        },
+        {
+          "text": "On cloud providers which support external load balancers, setting the `type` field to `LoadBalancer` provisions a load balancer for your Service."
+        }
+      ]
+    }
+  ],
+  "q56": [
+    {
+      "point": "Something blocks the deletion, often a finalizer",
+      "proofs": [
+        {
+          "text": "Prevents the object from being removed until all items are removed from its `metadata.finalizers` field"
+        },
+        {
+          "text": "if you specify a nonexistent finalizer, the namespace will be created but will get stuck in the `Terminating` state if the user tries to delete it."
+        },
+        {
+          "text": "finalizers is an opaque list of values that must be empty to permanently remove object from storage."
+        },
+        {
+          "text": "Finalizers is an opaque list of values that must be empty to permanently remove object from storage."
+        }
+      ]
+    },
+    {
+      "point": "Do not start by removing the finalizer by hand",
+      "proofs": [
+        {
+          "text": "In cases where objects are stuck in a deleting state, avoid manually removing finalizers to allow deletion to continue."
+        }
+      ]
+    }
+  ],
+  "q57": [
+    {
+      "point": "kubectl logs with -l, or --all-pods=true",
+      "proofs": [
+        {
+          "text": "kubectl logs -l name=myLabel # dump pod logs, with label name=myLabel (stdout)"
+        },
+        {
+          "text": "kubectl logs deployment/nginx --all-pods=true"
+        },
+        {
+          "text": "kubectl logs -l app=nginx"
+        },
+        {
+          "text": "kubectl logs -f -l app=nginx"
+        },
+        {
+          "text": "kubectl logs -f -l name=myLabel"
+        },
+        {
+          "text": "kubectl logs --namespace=kube-system -l k8s-app=kube-dns"
+        },
+        {
+          "text": "kubectl logs -f -l jobgroup=jobexample"
+        },
+        {
+          "text": "kubectl logs -l app.kubernetes.io/name="
+        }
+      ]
+    }
+  ],
+  "q58": [
+    {
+      "point": "kubectl config set-context --current --namespace=<name>",
+      "proofs": [
+        {
+          "text": "kubectl config set-context --current --namespace"
+        }
+      ]
+    }
+  ],
+  "q61": [
+    {
+      "point": "A controller replaces the deleted pod",
+      "proofs": [
+        {
+          "text": "a ReplicaSet replaces Pods that are deleted or terminated for any reason"
+        },
+        {
+          "text": "The StatefulSet also recreates Pods if they're deleted, similar to what a ReplicaSet does"
+        },
+        {
+          "text": "are automatically replaced if they fail, are deleted, or are terminated"
+        },
+        {
+          "text": "a ReplicationController replaces pods that are deleted or terminated for any reason"
+        },
+        {
+          "text": "a DaemonSet replaces Pods that are deleted or terminated for any reason"
+        },
+        {
+          "text": "If you delete the pod directly, the Deployment recreates the pod."
+        },
+        {
+          "text": "the Job controller recreates Pods as soon they either fail or are terminating"
+        }
+      ]
+    }
+  ],
+  "q62": [
+    {
+      "point": "kubectl get service -o yaml",
+      "proofs": [
+        {
+          "text": "kubectl get svc my-service -o yaml"
+        },
+        {
+          "text": "kubectl get services -A -o yaml"
+        },
+        {
+          "text": "kubectl get svc my-nginx -o yaml"
+        },
+        {
+          "text": "kubectl get svc loadbalancer -o yaml"
+        }
+      ]
+    }
+  ],
+  "q63": [
+    {
+      "point": "kubectl config use-context <name>",
+      "proofs": [
+        {
+          "text": "kubectl config use-context my-cluster-name # set the default context to my-cluster-name"
+        },
+        {
+          "text": "kubectl config use-context minikube"
+        },
+        {
+          "text": "kubectl config use-context CONTEXT_NAME"
+        },
+        {
+          "text": "kubectl config use-context <context-name>"
+        },
+        {
+          "text": "quickly switch between clusters by using the `kubectl config use-context` command"
+        },
+        {
+          "text": "Run `kubectl config use-context` to change the active context."
+        },
+        {
+          "text": "To choose the current context: ``` kubectl config use-context"
+        },
+        {
+          "text": "kubectl config --kubeconfig=config-demo use-context"
+        },
+        {
+          "text": "--kubeconfig=cluster-config config use-context"
+        }
+      ]
+    }
+  ],
+  "q66": [
+    {
+      "point": "kubectl set image, or edit the image",
+      "proofs": [
+        {
+          "text": "kubectl set image deployment/nginx-deployment nginx=nginx:1.16.1"
+        },
+        {
+          "text": "kubectl set image deployment.v1.apps/nginx-deployment nginx=nginx:1.16.1"
+        },
+        {
+          "text": "kubectl set image deployment/frontend www=image:v2"
+        },
+        {
+          "text": "kubectl set image deployment/nginx busybox=busybox nginx=nginx:1.9.1"
+        },
+        {
+          "text": "kubectl set image deployments/kubernetes-bootcamp"
+        },
+        {
+          "text": "kubectl set image deployment/rollout-demo-stable"
+        },
+        {
+          "text": "kubectl edit deployment/my-nginx # Change the manifest to use the newer container image"
+        }
+      ]
+    }
+  ],
+  "q67": [
+    {
+      "point": "kubectl config delete-cluster <name>",
+      "proofs": [
+        {
+          "text": "kubectl config delete-cluster NAME"
+        },
+        {
+          "text": "kubectl config delete-cluster minikube"
+        },
+        {
+          "text": "- Delete the specified cluster from the kubeconfig"
+        },
+        {
+          "text": "use `kubectl config delete-cluster` to delete your local references to the cluster"
+        },
+        {
+          "text": "config unset clusters.<name>"
+        }
+      ]
+    },
+    {
+      "point": "kubectl config delete-context <name>",
+      "proofs": [
+        {
+          "text": "kubectl config delete-context NAME"
+        },
+        {
+          "text": "kubectl config delete-context minikube"
+        },
+        {
+          "text": "- Delete the specified context from the kubeconfig"
+        },
+        {
+          "text": "config unset contexts.<name>"
+        }
+      ]
+    }
+  ],
+  "q68": [
+    {
+      "point": "A Service without a cluster IP",
+      "proofs": [
+        {
+          "text": "you can create what are termed _headless Services_, by explicitly specifying `\"None\"` for the cluster IP address (`.spec.clusterIP`)."
+        },
+        {
+          "text": "For headless Services, a cluster IP is not allocated"
+        },
+        {
+          "text": "makes a \"headless service\" (no virtual IP)"
+        },
+        {
+          "text": "(without a cluster IP) are also assigned DNS"
+        }
+      ]
+    },
+    {
+      "point": "Clients reach the pods directly, through DNS",
+      "proofs": [
+        {
+          "text": "headless Services report the endpoint IP addresses of the individual pods via internal DNS records"
+        },
+        {
+          "text": "that point directly to the Pods backing the Service"
+        },
+        {
+          "text": "this resolves to the set of IPs of all of the Pods selected by the Service"
+        }
+      ]
+    },
+    {
+      "point": "At least one use case",
+      "proofs": [
+        {
+          "text": "StatefulSets currently require a [Headless Service](/docs/concepts/services-networking/service/#headless-services)"
+        },
+        {
+          "text": "You can use a headless Service to interface with other service discovery mechanisms, without being tied to Kubernetes' implementation."
+        },
+        {
+          "text": "which is useful when direct endpoint connections are preferred and proxying is not required"
+        }
+      ]
+    }
+  ]
+}

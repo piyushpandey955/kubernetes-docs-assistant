@@ -31,6 +31,15 @@ Small, quick tests to choose what to try. They are too small to prove that one o
 | 9 | 29 Dec | Search only | Embedding sizes 2048, 1024, 768, 512 and 384, same model and passages | Same 17 as run 4 | not priced | - | - | Right passage first in 14, 14, 15, 14 and 16 of 17. Top 3 in 17 of 17 for all | No clear difference. Picked 1024 as the middle |
 | 10 | 29 Dec | Search only | Six harder questions on 200 other passages, Pinecone against Harrier | 6 new, harder ones | not priced | - | - | Pinecone ranked the right section higher in 3, Harrier in 1, equal in 2 | Keep Pinecone. Three passages may be too few, so test 3, 5, 8 and 12 |
 
+## Main experiments
+
+All of these use the same fixed set of questions and the same scoring. For search only runs, that is the 39 tune questions that have an answer in the docs. A question counts as found when the passages prove every part of its answer.
+
+| # | Date | Type | What I tried | Questions | Cost | Median | p95 | Quality | What I decided |
+|---|---|---|---|---|---|---|---|---|---|
+| 11 | 29 Dec | Search only | All 23,579 passages. Search all four versions when the question names none | 39 | not priced | 0.32 s | 0.79 s* | Found with 3, 5, 8 and 12 passages: 31, 32, 34 and 34 of 39 | **Search all four versions when the question names none**, so the answer can also say what was different in older versions. If it names a version, search only that one. Send 8 passages: 12 send about 50% more text and find no more full answers |
+| 12 | 29 Dec | Search only | Same, but search only 1.38 when the question names none | Same 39 | not priced | 0.31 s | 0.42 s* | Found with 3, 5, 8 and 12 passages: 30, 32, 33 and 33 of 39 | Not used. Almost the same score, but it can miss what was different in older versions |
+
 ## Notes
 
 - **Run 4:** the 1.55 s is far above the median of 0.03 s, probably because the model was still warming up.
