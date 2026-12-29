@@ -35,10 +35,13 @@ Small, quick tests to choose what to try. They are too small to prove that one o
 
 All of these use the same fixed set of questions and the same scoring. For search only runs, that is the 39 tune questions that have an answer in the docs. A question counts as found when the passages prove every part of its answer.
 
+For full runs, an answer is right only if it is right and its quotes prove it. A separate Claude agent judges every answer with the rules in `eval/judge.md`, and I review the ones it marks wrong.
+
 | # | Date | Type | What I tried | Questions | Cost | Median | p95 | Quality | What I decided |
 |---|---|---|---|---|---|---|---|---|---|
 | 11 | 29 Dec | Search only | All 23,579 passages. Search all four versions when the question names none | 39 | not priced | 0.32 s | 0.79 s* | Found with 3, 5, 8 and 12 passages: 31, 32, 34 and 34 of 39 | **Search all four versions when the question names none**, so the answer can also say what was different in older versions. If it names a version, search only that one. Send 8 passages: 12 send about 50% more text and find no more full answers |
 | 12 | 29 Dec | Search only | Same, but search only 1.38 when the question names none | Same 39 | not priced | 0.31 s | 0.42 s* | Found with 3, 5, 8 and 12 passages: 30, 32, 33 and 33 of 39 | Not used. Almost the same score, but it can miss what was different in older versions |
+| 13 | 29 Dec | Full | First full run: 8 passages, Nemotron 3.5 Super 120B | 42 | $0.00064, model only | 2.65 s | 6.66 s | 33 of 42 right. The judge said 32, and I changed one after review | Use this as the starting point. Fix one thing at a time, starting with the search, because it missed a needed page in 4 of the 9 wrong answers |
 
 ## Notes
 
