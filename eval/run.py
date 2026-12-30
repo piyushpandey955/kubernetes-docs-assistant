@@ -1,52 +1,50 @@
-"""Ask all the tune questions and save the answers, with the time and cost of each.
+"""Ask the test questions and save the answers, with the time and cost of each.
 
 It uses the same code as ./ask. It does not check if the answers are right.
-It never asks the held_out questions.
+It asks the tune questions. With --all it also asks the held_out ones, but shows only their totals.
 
-Run: uv run python -m eval.run part1-first
-The answers go to eval/runs/part1-first.json
+Run: uv run python -m eval.run my-run --part 2
+     uv run python -m eval.run my-run --part 1 --all
+The answers go to eval/runs/my-run.json
 """
 
+import argparse
 import json
 import math
 import statistics
 import sys
 import time
 
-from assistant.answer import MODEL, PASSAGES, answer_question, open_model
-from assistant.passages import ROOT
-from assistant.search import open_index
+from assistant.answer import PASSAGES, answer_question
+from assistant.models import PARTS
+from assistant.passages import ROOT, VERSIONS
+from assistant.search import open_index, search
 
 RUNS = ROOT / "eval" / "runs"
-PAUSE = 2  # seconds between questions, to stay under the limits of the free services
-
-# Price of the model in dollars for 1 million tokens (OpenRouter, 28 December 2026).
-# We use a free service. This shows what it would cost to run it for real.
-PRICE_IN = 0.15
-PRICE_OUT = 0.47
 
 
-def load_questions():
-    """Read the tune questions."""
+def load_questions(everything=False):
+    """Read the tune questions, or all of them."""
     with open(ROOT / "eval" / "questions.json", encoding="utf-8") as f:
-        return [q for q in json.load(f) if q["group"] == "tune"]
+        return [q for q in json.load(f) if everything or q["group"] == "tune"]
 
 
-def cost_of(stats):
+def cost_of(stats, part):
     """Return the price of one answer in dollars. The search is not included."""
-    return (stats["tokens_in"] * PRICE_IN + stats["tokens_out"] * PRICE_OUT) / 1_000_000
+    return (stats["tokens_in"] * part.price_in + stats["tokens_out"] * part.price_out) / 1_000_000
 
 
-def ask_one(index, model, question):
+def ask_one(index, part, question):
     """Ask one question. If it fails, keep the error, so failures are counted too."""
     row = {"id": question["id"], "question": question["question"]}
     started = time.perf_counter()
     try:
-        result, stats = answer_question(index, model, question["question"])
+        result, stats = answer_question(index, part, question["question"])
     except Exception as error:
         seconds = time.perf_counter() - started
         return {**row, "error": f"{type(error).__name__}: {error}"[:300], "seconds": seconds}
-    return {**row, **result, "seconds": stats["total"], "cost": cost_of(stats), "stats": stats}
+    cost = cost_of(stats, part)
+    return {**row, **result, "seconds": stats["total"], "cost": cost, "stats": stats}
 
 
 def p95(values):
@@ -63,7 +61,7 @@ def report(rows):
     print(f"no answer found: {sum(not row['quotes'] for row in good)}")
     print(f"needed a second try: {sum(row['stats']['tries'] > 1 for row in good)}")
     print("\nseconds  | median |   p95 | slowest")
-    for name in ("search", "waiting", "writing", "total"):
+    for name in ("search", "model", "total"):
         times = [row["stats"][name] for row in good]
         middle = statistics.median(times)
         print(f"{name:8} | {middle:6.2f} | {p95(times):5.2f} | {max(times):7.2f}")
@@ -72,26 +70,35 @@ def report(rows):
 
 def main():
     """Ask every question, save the answers after each one, and print the report."""
-    if len(sys.argv) != 2:
-        sys.exit("Give the run a name, like this: uv run python -m eval.run part1-first")
-    file = RUNS / f"{sys.argv[1]}.json"
+    parser = argparse.ArgumentParser()
+    parser.add_argument("name", help="a name for the run, used for its file")
+    parser.add_argument("--part", choices=PARTS, required=True)
+    parser.add_argument("--all", action="store_true", help="ask the held_out questions too")
+    options = parser.parse_args()
+    part = PARTS[options.part]
+    file = RUNS / f"{options.name}.json"
     if file.exists():
         sys.exit(f"{file.relative_to(ROOT)} is already there. Pick another name.")
     RUNS.mkdir(exist_ok=True)
 
-    questions = load_questions()
-    index, model = open_index(), open_model()
-    answer_question(index, model, "What is a pod?")  # connects first, so it is not timed
+    questions = load_questions(options.all)
+    index = open_index()
+    answer_question(index, part, "What is a pod?")  # connects first, so it is not timed
 
     rows = []
     for number, question in enumerate(questions, 1):
-        time.sleep(PAUSE)
-        row = ask_one(index, model, question)
+        time.sleep(part.pause)
+        # Pinecone is slower after a few quiet seconds. A busy chat has none, so we search once first.
+        search(index, "What is a pod?", PASSAGES, VERSIONS[:1])
+        row = ask_one(index, part, question)
         rows.append(row)
-        saved = {"model": MODEL, "passages": PASSAGES, "answers": rows}
+        saved = {"model": part.model, "passages": PASSAGES, "answers": rows}
         file.write_text(json.dumps(saved, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         note = row.get("error", "ok")
-        print(f"{number:2} of {len(questions)}  {row['id']}  {row['seconds']:5.1f} s  {note}")
+        if question["group"] == "held_out":
+            print(f"{number:2} of {len(questions)}  hidden question")
+        else:
+            print(f"{number:2} of {len(questions)}  {row['id']}  {row['seconds']:5.1f} s  {note}")
     report(rows)
 
 

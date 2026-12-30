@@ -4,12 +4,11 @@ version = "0.1.0"
 description = "Answers questions about Kubernetes from the official docs, with exact quotes"
 requires-python = ">=3.13,<3.14"
 dependencies = [
-    "langchain",
-    "langchain-huggingface",
+    "httpx>=0.29.0",
     "langchain-openai",
+    "openai>=3.76.1",
     "pinecone>=11",
     "python-dotenv",
-    "sentence-transformers",
 ]
 
 [tool.uv]

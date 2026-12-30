@@ -4,63 +4,19 @@ The model never writes a quote. It reads passages with numbered lines and says w
 prove the answer. Our code then copies those lines from the docs.
 
 Run: ./ask "How big can a ConfigMap be?"
+     ./ask --part1 "How big can a ConfigMap be?"
 """
 
 import json
-import os
 import sys
 import time
 
-from dotenv import load_dotenv
-from langchain_openai import ChatOpenAI
+from assistant.models import PARTS, ModelError
+from assistant.passages import VERSIONS, read
+from assistant.search import only_other_versions, open_index, search, versions_to_search
 
-from assistant.passages import ROOT, VERSIONS, read
-from assistant.search import open_index, search, versions_to_search
-
-MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b"
-MODEL_HOST = "https://integrate.api.nvidia.com/v1"
 PASSAGES = 8  # chosen with the search test, see runs 11 and 12 in experiments.md
-MAX_TOKENS = 600  # the longest reply we allow
-TRIES = 2  # ask once more if the reply can't be used
-
-RULES = """You answer questions about Kubernetes, using only the passages from the official docs
-that you are given. Never use your own knowledge.
-
-Each passage has a name such as P1, the Kubernetes versions it belongs to, and numbered lines.
-
-How to answer:
-- Give the direct answer first. Keep it short: one to three sentences, or the command.
-- If the question names a version, answer for that version.
-- If it names no version, answer for 1.38 first. Then say what is different in older versions, but
-  only if the passages show a difference.
-- If something changed, say in which version it changed, if the passages show it.
-- Every part of the answer must be proved by a quote. For each quote, give the passage and the
-  fewest lines that prove it.
-- If versions differ, quote a passage for each version you talk about. If they don't, prefer a
-  passage that belongs to 1.38.
-- If the passages answer only a part of the question, answer that part and say what is missing.
-- If the passages don't answer the question, or it is about a version you have no passages for,
-  set "found" to false, "answer" to "" and "quotes" to [].
-
-Reply with only this JSON:
-{"found": true, "answer": "...", "quotes": [{"passage": "P1", "from_line": 12, "to_line": 13}]}"""
-
-
-def open_model():
-    """Connect to the model that writes the answers."""
-    load_dotenv(ROOT / ".env")
-    return ChatOpenAI(
-        model=MODEL,
-        base_url=MODEL_HOST,
-        api_key=os.environ["NVIDIA_API_KEY"],
-        temperature=0,
-        timeout=60,
-        stream_usage=True,  # also tell us how many tokens we used
-        extra_body={
-            "max_tokens": MAX_TOKENS,
-            "chat_template_kwargs": {"enable_thinking": False},
-        },
-    )
+TRIES = 2  # ask once more if the reply can't be used or the service fails
 
 
 def newest_place(passage):
@@ -90,26 +46,6 @@ def write_prompt(question, passages):
         lines = "\n".join(f"{n}: {line}" for n, line in numbered_lines(passage).items())
         parts.append(f"[P{number}] versions {versions} | page: {passage['title']}\n{lines}")
     return "\n\n".join(parts) + f"\n\nQuestion: {question}"
-
-
-def ask_model(model, messages):
-    """Send the messages. Return the reply, the tokens used, and the time of each stage."""
-    started = time.perf_counter()
-    first_word = None
-    reply = None
-    for piece in model.stream(messages):
-        if first_word is None and piece.content:
-            first_word = time.perf_counter()
-        reply = piece if reply is None else reply + piece
-    ended = time.perf_counter()
-    first_word = first_word or ended
-    usage = reply.usage_metadata or {}
-    return reply.content, {
-        "waiting": first_word - started,
-        "writing": ended - first_word,
-        "tokens_in": usage.get("input_tokens", 0),
-        "tokens_out": usage.get("output_tokens", 0),
-    }
 
 
 def copy_quote(pointer, passages):
@@ -147,17 +83,28 @@ def read_reply(reply, passages, versions):
     return {"answer": answer, "quotes": quotes}
 
 
-def answer_question(index, model, question):
+def answer_question(index, part, question):
     """Search, ask the model and copy the quotes. Return the answer and what it took."""
     started = time.perf_counter()
+    if others := only_other_versions(question):
+        ours, theirs = ", ".join(VERSIONS), ", ".join(others)
+        answer = f"I only have the Kubernetes docs for {ours}, so I can't answer for {theirs}."
+        nothing = ("search", "tries", "model", "tokens_in", "tokens_out")
+        stats = {**dict.fromkeys(nothing, 0), "total": time.perf_counter() - started}
+        return {"answer": answer, "quotes": []}, stats
+
     versions = versions_to_search(question)
     passages = search(index, question, PASSAGES, versions)
     stats = {"search": time.perf_counter() - started, "tries": 0}
 
-    messages = [("system", RULES), ("human", write_prompt(question, passages))]
+    messages = [("system", part.rules), ("human", write_prompt(question, passages))]
     for _ in range(TRIES):
-        reply, used = ask_model(model, messages)
         stats["tries"] += 1
+        try:
+            reply, used = part.ask(messages)
+        except ModelError as error:
+            problem = error
+            continue
         for name, value in used.items():
             stats[name] = stats.get(name, 0) + value
         try:
@@ -169,20 +116,21 @@ def answer_question(index, model, question):
             messages += [("ai", reply), ("human", again)]
     else:
         raise RuntimeError(f"The model gave no usable answer after {TRIES} tries: {problem}")
-    stats["total"] = time.perf_counter() - started
+    stats["total"] = time.perf_counter() - started - stats.get("left_out", 0)
     return result, stats
 
 
 def main():
     """Answer the question from the command line and print the JSON."""
-    words = [word for word in sys.argv[1:] if word != "--stats"]
+    words = [word for word in sys.argv[1:] if word not in ("--part1", "--backup", "--stats")]
+    part = PARTS["1" if "--part1" in sys.argv else "backup" if "--backup" in sys.argv else "2"]
     question = " ".join(words).strip()
     if not question:
         sys.exit('Write a question, like this: ./ask "How big can a ConfigMap be?"')
     try:
-        result, stats = answer_question(open_index(), open_model(), question)
-    except RuntimeError as error:
-        sys.exit(f"Error: {error}")
+        result, stats = answer_question(open_index(), part, question)
+    except Exception as error:  # a missing or wrong key, no internet, a service that is down
+        sys.exit(f"Error: {str(error).splitlines()[0] if str(error) else type(error).__name__}")
     print(json.dumps(result, indent=2, ensure_ascii=False))
     if "--stats" in sys.argv:
         # Printed apart from the answer, so the answer stays clean JSON.
