@@ -12,12 +12,12 @@ I spent $0. I used free services and plans I already had. The monthly cost is an
 
 ## How to read the runs
 
-- **Questions:** I wrote 70. I used 42 to improve things and kept 28 hidden until row 42 was done.
+- **Questions:** there are 70, and 20 of them are real questions from Stack Overflow. I used 42 to improve things. For the other 28, I looked only at the totals until row 42 was done.
 - **Quality:** from row 13 on, an answer is right only if its quotes prove it. A separate Claude agent judged the answers without knowing which model wrote them. In rows 1 to 10 it was enough if the main point was right.
 - **Luck:** the same setup gets a slightly different score each time, so a gap of 2 or 3 answers proves nothing.
 - **Cost** is for one question, at the public price of the model.
 - **p95:** a * means there were too few questions, so it is the slowest one.
-- **Times:** Claude and GPT ran through their own apps, and the time the app needs to start is left out. Rows 18 and 24 to 27 ran 3 questions at once, so they can be a little slow.
+- **Times:** Claude and GPT ran through their own apps, and the time the app needs to start is left out. Rows 18, 24 to 27 and 46 ran 3 questions at once, so they can be a little slow.
 
 ## Runs
 
@@ -68,6 +68,9 @@ I spent $0. I used free services and plans I already had. The monthly cost is an
 | 43 | 30 Dec | Search only | Smaller passages, at most 1,000 or 500 characters. Only the 7 questions that Inkling missed because of the search | 7 | not priced | - | - | None of the 7 would get everything it needs into the 8 passages we send | Smaller passages don't fix these. Check if they help or hurt the other questions |
 | 44 | 30 Dec | Search only | Passages of at most 2,000, 1,000 and 500 characters, with Harrier on my Mac. For each question I kept the 100 passages that compete most with the right one, so not all the docs | 65 | own Mac, not priced | - | - | With 8 passages: found 43, 39 and 33 of 65. With about the same amount of text: 43, 44 and 45 | **Keep 2,000 characters.** Smaller ones are worse with 8 passages, and about the same when the model gets the same amount of text |
 | 45 | 30 Dec | Full | Inkling 2 Small first writes two searches, then answers. Same 7 questions | 7, of which 3 answered | $0.0019 | 3.2 s | 4.8 s* | Search found everything for 3 of 7. Those 3 answers were wrong before and are right now. An earlier version of the prompt, with 10 passages, also found 3 of 7, but not the same 3 | **Not in the final version, but the best next step.** I could not check on all 70 that it breaks nothing, because the daily limit was used up |
+| 46 | 30 Dec | Full | Sonnet 5.6 with the Part 2 prompt, to see how much the prompt matters | 70 | $0.0193 | 7.13 s | 11.1 s | 60 of 70 (visible 38, hidden 22). The same judges gave row 36 62 and row 41 60 | **Keep the Part 1 prompt for Sonnet.** The Part 2 prompt does not make it better, so Inkling does not keep up only because of its prompt |
+| 47 | 30 Dec | Search only | 20 exact flags, setting names and error messages from the docs, picked at random. With and without keyword search, 8 passages | 20 new ones | not priced | - | - | Found 18 of 20. Joined with keyword search: also 18 when asked as a question, and 20 with only the exact term | **Keep the search as it is.** It handles most exact terms. Keyword search helps a little here but lost five normal questions in row 14, so next I would use it only for exact terms |
+| 48 | 30 Dec | Search only | Reranker BGE v2 m3 again, on the 20 exact terms from row 47 and on 4 hidden questions that the search missed. Best 50 passages, 8 kept | 24 | 0.002 dollars for the reranker | adds 1.05 s | adds 1.79 s* | Exact terms: 19 of 20, against 18 without it. Fixed 1 of the 4 missed questions. Broke none | **Still not used.** It helps a little, but Part 2 would cost about 0.0044 dollars a question, over the limit of 0.0034 dollars |
 
 ## Runs that failed or changed nothing
 
