@@ -25,11 +25,13 @@ NVIDIA_API_KEY=...
 | `./ask --part1` | Part 1: Sonnet 5.6 | Pinecone, and [Claude Code](https://claude.com/claude-code) signed in |
 | `./ask --backup` | Backup: Nemotron 3.5 Super | Pinecone, NVIDIA |
 
+To see the answer time, add `--stats` and look at `total`. It is usually about 2.4 to 3.6 seconds, a bit more than in the table below, because each command opens a new connection to Pinecone. In my tests the connection stayed open, as it would in a live chat. The command itself takes a few seconds longer, because the program has to start first.
+
 Where to get the keys:
 
 - **Pinecone:** the passages are in my Pinecone index, so a key from your own account will not find them. I will send you a key by email.
 - **NVIDIA:** free. Make a key at [build.nvidia.com](https://build.nvidia.com).
-- **Cerebras:** new accounts get free trial credit. Make a key at [cloud.cerebras.ai](https://cloud.cerebras.ai). The free limit is about 190 questions a day.
+- **Cerebras:** new accounts get free trial credit. Make a key at [cloud.cerebras.ai](https://cloud.cerebras.ai). The free trial allows about 5 questions a minute and 190 a day. Cerebras offers Inkling 2 Small only until 13 January 2027.
 
 If you have no Cerebras key, or the limit is reached, use `--backup`. It needs only the Pinecone and NVIDIA keys.
 
@@ -47,7 +49,12 @@ If you have no Cerebras key, or the limit is reached, use `--backup`. It needs o
 | Part 1 | 59 to 62 | 10.1 to 10.3 s | 0.0169 |
 | Part 2 | 59 to 61 | 2.5 s | 0.0024 |
 
-All runs are in [experiments.md](experiments.md). The questions and saved answers are in `eval/`.
+- [write-up.pdf](write-up.pdf): what I built, what I changed and why, in two pages
+- [experiments.md](experiments.md): every run
+- [eval/graded-answers.md](eval/graded-answers.md): the 20 answers I graded
+- [eval/all-grades.md](eval/all-grades.md): the judge's grades for all 70 questions
+- [eval/questions.json](eval/questions.json): the 70 questions
+- `eval/runs/`: the saved answers of the final runs. `part1-first.json` is the first full run, when Part 1 still used Nemotron 3.5 Super.
 
 ## The docs
 
