@@ -25,7 +25,13 @@ NVIDIA_API_KEY=...
 | `./ask --part1` | Part 1: Sonnet 5.6 | Pinecone, and [Claude Code](https://claude.com/claude-code) signed in |
 | `./ask --backup` | Backup: Nemotron 3.5 Super | Pinecone, NVIDIA |
 
-Cerebras's free limit is about 190 questions a day. After that, use `--backup`.
+Where to get the keys:
+
+- **Pinecone:** the passages are in my Pinecone index, so a key from your own account will not find them. I will send you a key by email.
+- **NVIDIA:** free. Make a key at [build.nvidia.com](https://build.nvidia.com).
+- **Cerebras:** new accounts get free trial credit. Make a key at [cloud.cerebras.ai](https://cloud.cerebras.ai). The free limit is about 190 questions a day.
+
+If you have no Cerebras key, or the limit is reached, use `--backup`. It needs only the Pinecone and NVIDIA keys.
 
 ## How it works
 
