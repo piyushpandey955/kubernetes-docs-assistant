@@ -1,22 +1,25 @@
 # Experiment log
 
-Each row is a test that helped me decide something. Tests that failed or gave a bad result are here too.
+## Final setup
 
-**Types of run**
+| | Model | Right of 70 | p95 | Cost per question (USD) | Cost per month at 1 million questions (USD) |
+|---|---|---|---|---|---|
+| Part 1 | Sonnet 5.6 | 59 to 62 | 10.1 to 10.3 s | 0.0169 | 17,000 |
+| **Part 2** | **Inkling 2 Small, open weights** | **59 to 61** | **2.5 s** | **0.0024** | **2,470** |
+| Backup for Part 2 | Nemotron 3.5 Super, open weights | 55 to 57 | 6.1 to 6.7 s | 0.0007 | 730 |
 
-- **Search only:** does the search find the passage that holds the answer? No model writes an answer.
-- **Model only:** the model gets the right passage and writes the answer. The search is not tested.
-- **Full:** question in, answer and quotes out. Only these runs count for the Part 1 and Part 2 numbers.
+I spent $0. I used free services and plans I already had. The monthly cost is an estimate and includes 50 dollars for the search.
 
-**How to read the numbers**
+## How to read the runs
 
-- **Cost** is per question and only covers the model, at the public price of a paid host (OpenRouter, 28 December 2026). I used free services, so I paid $0 so far. "Not priced" means I have no price yet. The full runs will include the search cost too.
-- **p95** needs many timings. The first runs have only 3 to 17 questions, so I give the slowest one instead and mark it with *.
-- **Quality** of model runs: an answer counts as right if its main point is right. A plain "No" was enough here, so the final grading has to be stricter. A "good quote" means that at least one quote matches, or is part of, the quote I had picked for that question. Broken JSON counts as no quote.
+- **Questions:** I wrote 70. I used 42 to improve things and kept 28 hidden until row 42 was done.
+- **Quality:** from row 13 on, an answer is right only if its quotes prove it. A separate Claude agent judged the answers without knowing which model wrote them. In rows 1 to 10 it was enough if the main point was right.
+- **Luck:** the same setup gets a slightly different score each time, so a gap of 2 or 3 answers proves nothing.
+- **Cost** is for one question, at the public price of the model.
+- **p95:** a * means there were too few questions, so it is the slowest one.
+- **Times:** Claude and GPT ran through their own apps, and the time the app needs to start is left out. Rows 18 and 24 to 27 ran 3 questions at once, so they can be a little slow.
 
-## Early checks
-
-Small, quick tests to choose what to try. They are too small to prove that one option is better than another. The main experiments will all use the same fixed set of questions and the same scoring.
+## Runs
 
 | # | Date | Type | What I tried | Questions | Cost | Median | p95 | Quality | What I decided |
 |---|---|---|---|---|---|---|---|---|---|
@@ -30,21 +33,60 @@ Small, quick tests to choose what to try. They are too small to prove that one o
 | 8 | 29 Dec | Search only | Pinecone's llama-text-embed-v2 embeddings, same 200 passages as run 4 | Same 17 as run 4 | not priced | 0.41 s | 0.63 s* | Right passage first in 14 of 17, in the top 3 in 17 of 17 | Use it. About as good as Harrier, and Pinecone runs it for me |
 | 9 | 29 Dec | Search only | Embedding sizes 2048, 1024, 768, 512 and 384, same model and passages | Same 17 as run 4 | not priced | - | - | Right passage first in 14, 14, 15, 14 and 16 of 17. Top 3 in 17 of 17 for all | No clear difference. Picked 1024 as the middle |
 | 10 | 29 Dec | Search only | Six harder questions on 200 other passages, Pinecone against Harrier | 6 new, harder ones | not priced | - | - | Pinecone ranked the right section higher in 3, Harrier in 1, equal in 2 | Keep Pinecone. Three passages may be too few, so test 3, 5, 8 and 12 |
-
-## Main experiments
-
-All of these use the same fixed set of questions and the same scoring. For search only runs, that is the 39 tune questions that have an answer in the docs. A question counts as found when the passages prove every part of its answer.
-
-For full runs, an answer is right only if it is right and its quotes prove it. A separate Claude agent judges every answer with the rules in `eval/judge.md`, and I review the ones it marks wrong.
-
-| # | Date | Type | What I tried | Questions | Cost | Median | p95 | Quality | What I decided |
-|---|---|---|---|---|---|---|---|---|---|
 | 11 | 29 Dec | Search only | All 23,579 passages. Search all four versions when the question names none | 39 | not priced | 0.32 s | 0.79 s* | Found with 3, 5, 8 and 12 passages: 31, 32, 34 and 34 of 39 | **Search all four versions when the question names none**, so the answer can also say what was different in older versions. If it names a version, search only that one. Send 8 passages: 12 send about 50% more text and find no more full answers |
 | 12 | 29 Dec | Search only | Same, but search only 1.38 when the question names none | Same 39 | not priced | 0.31 s | 0.42 s* | Found with 3, 5, 8 and 12 passages: 30, 32, 33 and 33 of 39 | Not used. Almost the same score, but it can miss what was different in older versions |
-| 13 | 29 Dec | Full | First full run: 8 passages, Nemotron 3.5 Super 120B | 42 | $0.00064, model only | 2.65 s | 6.66 s | 33 of 42 right. The judge said 32, and I changed one after review | Use this as the starting point. Fix one thing at a time, starting with the search, because it missed a needed page in 4 of the 9 wrong answers |
+| 13 | 29 Dec | Full | First full run: 8 passages, Nemotron 3.5 Super 120B | 42 | $0.00064, model only | 2.65 s | 6.66 s | 33 of 42 right. The judge said 32, and I changed one after review. Later I made two judge rules a little less strict, and the same run got 34. All later runs use the new rules | Use this as the starting point. Fix one thing at a time, starting with the search, because it missed a needed page in 4 of the 9 wrong answers |
+| 14 | 29 Dec | Search only | Pinecone's keyword search (BM25), alone and joined with the meaning search. 8 passages | Same 39 | not priced | 0.31 s | 0.41 s* | Joined 28 of 39, keywords alone 24, meaning alone 34. One lost question was a gap in my answer key, so 29 is fairer | **Failed, dropped.** It fixed no question and lost five. People ask "how big", but the docs say "cannot exceed 1 MiB" |
+| 15 | 29 Dec | Search only | My own BM25, to control the weights: Kubernetes words such as ConfigMap count 10 times more, joined with meaning by score (meaning 80%). 8 passages | Same 39 | not priced | - | - | Joined 34 of 39, meaning alone 34. With normal weights 32 | **Not used.** Better than normal BM25, but only as good as meaning alone, with more code and a second search |
+| 16 | 29 Dec | Search only | Reranker BGE v2 m3 on Pinecone: sort the best 50 passages again and keep 8. API reference pages left out | 39 | not priced | 1.19 s | 4.43 s* | Found 35 of 39, against 34 without it | Not used. Only one more question, and the search takes over three times as long |
+| 17 | 29 Dec | Search only | Search each part of an "X vs Y" question on its own | 39 | not priced | 0.33 s | 2.44 s* | Found 35 of 39. Fixed two questions, broke one | Not used. A gain of one question is too small, and it broke one that worked |
+| 18 | 29 Dec | Full | Nemotron 3.5 Super with full thinking | 42 | $0.0014 | 22.5 s | 67.7 s | 36 of 42 | Far too slow. Keep thinking off for this model |
+| 19 | 29 Dec | Full | Super, thinking off, stricter prompt: better quotes, cover every version | 42 | $0.0006 | 2.82 s | 5.07 s | 36 of 42 | A little better than the first prompt (34), but that can be luck. Run it again |
+| 20 | 29 Dec | Full | Same as row 19, second time | 42 | $0.0006 | 2.67 s | 6.25 s | 35 of 42 | Kept. The gain is small, but its quotes prove more of the answer. **This is the Part 1 prompt** |
+| 21 | 29 Dec | Full | Same prompt, all questions for the first time | 70 | $0.0006 | 2.90 s | 5.71 s | 52 of 70 (visible 32, hidden 20). 48 to 52 when judged again | Not good enough for the best version, so try stronger models |
+| 22 | 29 Dec | Full | Same prompt, but search only 1.38 when the question names no version | 42 | $0.0006 | 2.37 s | 4.94 s | 34 of 42. Row 19 got 37 from the same judge | Keep searching all four versions |
+| 23 | 29 Dec | Full | Same as row 22, second time | 42 | $0.0006 | 2.70 s | 6.34 s | 35 of 42 | Same decision |
+| 24 | 29 Dec | Full | **Sonnet 5.6**, high effort | 70 | $0.0173 | 5.81 s | 9.85 s | 63 of 70 (visible 39, hidden 24) | **Use it for Part 1, in place of Super.** 63 right against 52 for Super (row 21), and nothing false |
+| 25 | 29 Dec | Full | Opus 5.6, high effort | 70 | $0.0258 | 3.53 s | 6.72 s | 62 of 70 (visible 39, hidden 23) | Not used. Costs about 50% more than Sonnet and is not better |
+| 26 | 29 Dec | Full | GPT-6.2 Sol | 70 | about $0.009 | about 7.3 s | about 11.6 s | 61 of 70 (visible 39, hidden 22) | Not used. Cheaper than Sonnet, but slower, and its score was a little lower |
+| 27 | 29 Dec | Full | Haiku 5.5, high effort | 70 | $0.0014 | 9.44 s | 15.1 s | 60 of 70 (visible 38, hidden 22) | Too slow for Part 2. It thinks for too long |
+| 28 | 29 Dec | Full | gpt-oss-120b (open weights) on Groq, medium thinking | 42 | $0.0014 | 2.29 s | 2.80 s | 35 of 42 | First model inside both Part 2 limits. But Groq's free limit is too small for all 70 |
+| 29 | 30 Dec | Full | Super with a new prompt for Part 2: exact names, up to four sentences, check that every fact has a quote | 70 | $0.0007 | 2.69 s | 4.62 s | 59 of 70 (visible 36, hidden 23). 57 to 59 when judged again | The prompt helps a lot: row 21 got 51 from the same judges. Run it again |
+| 30 | 30 Dec | Full | Same as row 29, second time | 70 | $0.0007 | 2.9 s | 6.61 s | 57 of 70 (visible 35, hidden 22) | **This became the Part 2 prompt** |
+| 31 | 30 Dec | Search only | Super first writes two searches in the words of the docs. At most 2 API reference pages, 10 passages | 39 | not priced | adds 0.64 s | - | Found 37 of 39, against 34 without it | The best search result so far, so test it in full runs |
+| 32 | 30 Dec | Full | Super with those two extra searches | 70 | $0.0008 | 3.85 s | 7.29 s | 59 of 70 (visible 35, hidden 24), 5 false answers | Run it again |
+| 33 | 30 Dec | Full | Same as row 32, second time | 70 | $0.0008 | 4.10 s | 6.84 s | 62 of 70 (visible 38, hidden 24), 6 false answers | Not used with Super. More right answers, but too slow, and false answers went up from 2 and 4 to 5 and 6 |
+| 34 | 30 Dec | Full | GPT-6 Luna, low effort | 70 | $0.0004 | 6.32 s | 9.25 s | 55 of 70 (visible 34, hidden 21) | Too slow, and below Super |
+| 35 | 30 Dec | Full | Gemini 3.1 Flash-Lite, minimal thinking | 70 | $0.0012 | 2.64 s | 20.2 s | 51 of 70 (visible 33, hidden 18) | Not accurate enough. Two questions timed out and had to be asked again. Without them p95 is 4.16 s |
+| 36 | 30 Dec | Full | **Part 1, final setup:** Sonnet 5.6, high effort | 70 | $0.0170 | 6.41 s | 10.1 s | 59 of 70 (visible 38, hidden 21). 59 to 62 when judged again | **These are the Part 1 numbers.** So Part 2 may cost at most 0.0034 dollars and its p95 may be 5.05 s |
+| 37 | 30 Dec | Full | Same as row 36, second time | 70 | $0.0169 | 6.73 s | 10.3 s | 61 of 70 (visible 39, hidden 22) | Same decision |
+| 38 | 30 Dec | Full | Super as Part 2, final setup | 70 | $0.0007 | 2.58 s | 6.72 s | 55 of 70 (visible 35, hidden 20) | **Missed the speed target and lost quality** |
+| 39 | 30 Dec | Full | Same as row 38, second time | 70 | $0.0007 | 2.59 s | 6.07 s | 57 of 70 (visible 36, hidden 21) | Missed again. Most slow answers were the free host writing slowly. Now only the backup |
+| 40 | 30 Dec | Full | gpt-oss-120b on Cerebras, medium thinking, Part 2 prompt | 70 | $0.0016 | 1.15 s | 1.46 s | 51 of 70 (visible 32, hidden 19) | Fastest of all, but not used: it lost 10 answers against row 36 with the same judges |
+| 41 | 30 Dec | Full | **Inkling 2 Small** (open weights) on Cerebras, medium thinking, Part 2 prompt | 70 | $0.0024 | 1.67 s | 2.50 s | 59 of 70 (visible 39, hidden 20). 61 when judged again | **Use it for Part 2.** Inside both limits, and close to Part 1 in quality. Only one run, because the free credit has a daily limit |
+| 42 | 30 Dec | Full | Inkling 2 Small, high thinking | 63 of 70, then the daily limit was used up | $0.0035 | 2.18 s | 3.89 s | 57 of 63. Medium got 56 on the same 63 | Not used. Over the cost limit, for one more right answer |
+| 43 | 30 Dec | Search only | Smaller passages, at most 1,000 or 500 characters. Only the 7 questions that Inkling missed because of the search | 7 | not priced | - | - | None of the 7 would get everything it needs into the 8 passages we send | Smaller passages don't fix these. Check if they help or hurt the other questions |
+| 44 | 30 Dec | Search only | Passages of at most 2,000, 1,000 and 500 characters, with Harrier on my Mac. For each question I kept the 100 passages that compete most with the right one, so not all the docs | 65 | own Mac, not priced | - | - | With 8 passages: found 43, 39 and 33 of 65. With about the same amount of text: 43, 44 and 45 | **Keep 2,000 characters.** Smaller ones are worse with 8 passages, and about the same when the model gets the same amount of text |
+| 45 | 30 Dec | Full | Inkling 2 Small first writes two searches, then answers. Same 7 questions | 7, of which 3 answered | $0.0019 | 3.2 s | 4.8 s* | Search found everything for 3 of 7. Those 3 answers were wrong before and are right now. An earlier version of the prompt, with 10 passages, also found 3 of 7, but not the same 3 | **Not in the final version, but the best next step.** I could not check on all 70 that it breaks nothing, because the daily limit was used up |
 
-## Notes
+## Runs that failed or changed nothing
 
-- **Run 4:** the 1.55 s is far above the median of 0.03 s, probably because the model was still warming up.
-- **Runs 4, 8 and 9** are easy tests: 200 passages, not all 23,579. The times are for turning the question into an embedding only.
-- **Counting tokens (29 December):** Pinecone's embedding service counts a short text almost like a long one when both are sent in one request. Nine short texts and one long one hold 756 tokens, but it counted 4,480. Because of that, I sorted the passages by length before uploading. The upload uses a different Pinecone service and took about 5.9 million tokens. I did not try it unsorted, so I can't say how much the sorting saved.
+| Date | What I tried | Questions | Cost | p95 | Quality | What happened |
+|---|---|---|---|---|---|---|
+| 29 Dec | Reranker BGE v2 m3, API reference pages kept | 39 | not priced | 3.68 s* | Found 33 of 39 | Worse than no reranker (34) |
+| 29 Dec | Reranker Nemotron 3.5 8B | - | - | - | - | **Failed**, the service was down |
+| 29 Dec | Super, cleaned-up prompt | - | - | - | - | **Stopped** before the end. I wanted to review the whole prompt first |
+| 29 Dec | Super, cleaned-up prompt after that review | 42 | $0.0007 | 7.04 s | 32 of 42 | Worse, went back to the prompt in row 20 |
+| 29 Dec | Inkling 2 Mini, first time | 42 | $0.0002 | 42.3 s | 34 of 42 | Too slow on the free host |
+| 29 Dec | Inkling 2 Mini, second time | 42 | $0.0002 | 48.0 s | 34 of 42 | Same |
+| 29 Dec | Inkling 2 Mini, all questions | 70 | $0.0002 | 49.5 s | Not judged | Same |
+| 29 Dec | Nemotron 3.5 Lightning 30B | 42 | $0.0008 | 10.7 s | Not judged | No answer for 2, a second try for 10 |
+| 29 Dec | Nemotron Nano Omni 30B with thinking | 42 | $0.0014 | 95.0 s | Not judged | Far too slow, no answer for 1 |
+| 29 Dec | Kimi K3.1 Pro, MiniMax M3.1 Flash, Step 5, GLM 5.3 Flash, Qwen4 35B, Nemotron 3 Ultra and Inkling 2 Small on NVIDIA's free host | 1 each | - | - | - | **Failed.** No reply, not open to my account, or 2 to 3 minutes for one answer |
+| 29 Dec | GPT-6 Luna, high effort | 70 | about $0.0005 | about 11.9 s | 54 of 70 | Too slow |
+| 29 Dec | Haiku 5.5, medium effort | 70 | $0.0011 | 11.3 s | Not judged | Too slow |
+| 29 Dec | Haiku 5.5, low effort | 70 | $0.0010 | 8.83 s | Not judged | Too slow |
+| 30 Dec | gpt-oss-120b on Groq, high thinking | 4 | $0.0025 | 6.34 s* | Not judged | One question ran out of tokens while it was still thinking |
+| 30 Dec | gpt-oss-120b on Groq, Part 2 prompt | 9 of 42 | $0.0016 | 2.77 s* | Not judged | **Stopped**, the free limit was too small |
+| 30 Dec | 12 passages, or fewer API reference pages, without extra searches | 39 | not priced | - | Found 34 of 39 | No gain |
+| 30 Dec | gpt-oss-120b on Cerebras, high thinking | 9 of 70 | $0.0022 | 2.66 s* | Not judged | **Stopped**, because Inkling was already better |

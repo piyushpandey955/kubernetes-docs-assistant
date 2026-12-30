@@ -1,0 +1,1958 @@
+{
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "passages": 8,
+  "answers": [
+    {
+      "id": "q01",
+      "question": "Can my pod spec refer to a ConfigMap in another namespace?",
+      "answer": "No. A Pod can only refer to ConfigMaps that are in the same namespace as the Pod.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/configuration/configmap.md",
+          "text": "in that Pod based on the data in the ConfigMap. The Pod and the ConfigMap must be in\nthe same {{< glossary_tooltip text=\"namespace\" term_id=\"namespace\" >}}."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/configure-pod-container/configure-pod-configmap.md",
+          "text": "- ConfigMaps reside in a specific {{< glossary_tooltip term_id=\"namespace\" >}}.\n  Pods can only refer to ConfigMaps that are in the same namespace as the Pod."
+        }
+      ],
+      "seconds": 2.1460809159907512,
+      "cost": 0.00067565,
+      "stats": {
+        "search": 0.43802162499923725,
+        "tries": 1,
+        "model": 1.6998073750000913,
+        "first_word": 0.6198730829928536,
+        "tokens_in": 4238,
+        "tokens_out": 85,
+        "total": 2.1460809159907512
+      }
+    },
+    {
+      "id": "q02",
+      "question": "Does the liveness probe wait until the readiness probe passes?",
+      "answer": "No. Liveness probes do not wait for readiness probes to succeed.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/pods/pod-lifecycle.md",
+          "text": "Liveness probes do not wait for readiness probes to succeed. If you want to\nwait before executing a liveness probe, you can either define"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/pods/probes.md",
+          "text": "Liveness probes do not wait for readiness probes to succeed. If you want to\nwait before executing a liveness probe, you can either define"
+        }
+      ],
+      "seconds": 3.9516066670039436,
+      "cost": 0.0005999299999999999,
+      "stats": {
+        "search": 0.48937224999826867,
+        "tries": 1,
+        "model": 3.45398308300355,
+        "first_word": 0.7091566250019241,
+        "tokens_in": 3752,
+        "tokens_out": 79,
+        "total": 3.9516066670039436
+      }
+    },
+    {
+      "id": "q03",
+      "question": "How big can a ConfigMap be?",
+      "answer": "A ConfigMap cannot exceed 1 MiB.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/configuration/configmap.md",
+          "text": "A ConfigMap is not designed to hold large chunks of data. The data stored in a\nConfigMap cannot exceed 1 MiB. If you need to store settings that are\nlarger than this limit, you may want to consider mounting a volume or use a"
+        }
+      ],
+      "seconds": 2.496790000004694,
+      "cost": 0.0007487299999999999,
+      "stats": {
+        "search": 1.4471007499960251,
+        "tries": 1,
+        "model": 1.0428502909926465,
+        "first_word": 0.5745672079938231,
+        "tokens_in": 4838,
+        "tokens_out": 49,
+        "total": 2.496790000004694
+      }
+    },
+    {
+      "id": "q04",
+      "question": "How many pods per node does Kubernetes support in a large cluster?",
+      "answer": "Kubernetes supports no more than 110 pods per node in a large cluster.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/setup/best-practices/cluster-large.md",
+          "text": "* No more than 110 pods per node"
+        }
+      ],
+      "seconds": 2.9520023750083055,
+      "cost": 0.00071064,
+      "stats": {
+        "search": 0.614421416001278,
+        "tries": 1,
+        "model": 2.3302013339998666,
+        "first_word": 1.864681749997544,
+        "tokens_in": 4559,
+        "tokens_out": 57,
+        "total": 2.9520023750083055
+      }
+    },
+    {
+      "id": "q05",
+      "question": "Are Kubernetes Secrets encrypted by default?",
+      "answer": "No. Kubernetes Secrets are stored unencrypted in etcd by default.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/configuration/secret.md",
+          "text": "Kubernetes Secrets are, by default, stored unencrypted in the API server's underlying data store\n(etcd). Anyone with API access can retrieve or modify a Secret, and so can anyone with access to etcd."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/security/secrets-good-practices.md",
+          "text": "By default, Secret objects are stored unencrypted in {{<glossary_tooltip\nterm_id=\"etcd\" text=\"etcd\">}}. You should configure encryption of your Secret\ndata in `etcd`. For instructions, refer to"
+        }
+      ],
+      "seconds": 2.47459012499894,
+      "cost": 0.00058774,
+      "stats": {
+        "search": 0.40794133399322163,
+        "tries": 1,
+        "model": 2.060657333000563,
+        "first_word": 1.5335170829930576,
+        "tokens_in": 3677,
+        "tokens_out": 77,
+        "total": 2.47459012499894
+      }
+    },
+    {
+      "id": "q06",
+      "question": "We have no network policies. Can every pod connect to every other pod?",
+      "answer": "Yes. By default, if no policies exist in a namespace, all ingress and egress traffic is allowed to and from pods in that namespace.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/services-networking/network-policies.md",
+          "text": "By default, if no policies exist in a namespace, then all ingress and egress traffic is allowed to\nand from pods in that namespace. The following examples let you change the default behavior"
+        }
+      ],
+      "seconds": 1.6665324169880478,
+      "cost": 0.00043354999999999994,
+      "stats": {
+        "search": 0.6414776250021532,
+        "tries": 1,
+        "model": 1.0189326670079026,
+        "first_word": 0.49196320900227875,
+        "tokens_in": 2671,
+        "tokens_out": 70,
+        "total": 1.6665324169880478
+      }
+    },
+    {
+      "id": "q07",
+      "question": "How long does a pod get to shut down before Kubernetes kills it?",
+      "answer": "A pod's default graceful termination period is 30 seconds. During a node shutdown, the kubelet can use shutdownGracePeriodByPodPriority to set different grace periods by priority class; for example, priority >= 100000 gets 10 seconds, >= 10000 and < 100000 gets 180 seconds, >= 1000 and < 10000 gets 120 seconds, and all other pods get 60 seconds. shutdownGracePeriodCriticalPods sets the duration for critical pods during a node shutdown and should be less than shutdownGracePeriod.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/pods/pod-lifecycle.md",
+          "text": "A Pod is granted a term to terminate gracefully, which defaults to 30 seconds.\nYou can use the flag `--force` to [terminate a Pod by force](/docs/concepts/workloads/pods/pod-termination/#pod-termination-forced)."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/cluster-administration/node-shutdown.md",
+          "text": "The above table implies that any pod with `priority` value >= 100000 will get\njust 10 seconds to shut down, any pod with value >= 10000 and < 100000 will get 180\nseconds to shut down, any pod with value >= 1000 and < 10000 will get 120 seconds to shut down.\nFinally, all other pods will get 60 seconds to shut down."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/config-api/kubelet-config.v1beta1.md",
+          "text": "<tr><td><code>shutdownGracePeriodCriticalPods</code><br/>\n<a href=\"https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#Duration\"><code>meta/v1.Duration</code></a>\n</td>\n<td>\n   <p>shutdownGracePeriodCriticalPods specifies the duration used to terminate critical\npods during a node shutdown. This should be less than shutdownGracePeriod.\nFor example, if shutdownGracePeriod=30s, and shutdownGracePeriodCriticalPods=10s,\nduring a node shutdown the first 20 seconds would be reserved for gracefully\nterminating normal pods, and the last 10 seconds would be reserved for terminating\ncritical pods.\nDefault: &quot;0s&quot;</p>"
+        }
+      ],
+      "seconds": 3.0908876250032336,
+      "cost": 0.0008686199999999999,
+      "stats": {
+        "search": 0.48785758299345616,
+        "tries": 1,
+        "model": 2.593438249998144,
+        "first_word": 0.6397336660011206,
+        "tokens_in": 5067,
+        "tokens_out": 231,
+        "total": 3.0908876250032336
+      }
+    },
+    {
+      "id": "q08",
+      "question": "Can two pods write to the same ReadWriteOnce volume?",
+      "answer": "Yes. ReadWriteOnce restricts volume access to a single node, so multiple pods on the same node can read from and write to the same volume simultaneously.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/administer-cluster/change-pv-access-mode-readwriteoncepod.md",
+          "text": "Prior to Kubernetes v1.22, the `ReadWriteOnce` access mode was commonly used to\nrestrict PersistentVolume access for workloads that required single-writer\naccess to storage. However, this access mode had a limitation: it restricted\nvolume access to a single *node*, allowing multiple pods on the same node to\nread from and write to the same volume simultaneously. This could pose a risk\nfor applications that demand strict single-writer access for data safety."
+        }
+      ],
+      "seconds": 1.639676334001706,
+      "cost": 0.00073117,
+      "stats": {
+        "search": 0.3800296669942327,
+        "tries": 1,
+        "model": 1.2546052920079092,
+        "first_word": 0.5850311670074007,
+        "tokens_in": 4652,
+        "tokens_out": 71,
+        "total": 1.639676334001706
+      }
+    },
+    {
+      "id": "q09",
+      "question": "How do I make Kubernetes pull my image again every time a container starts?",
+      "answer": "Set the container's `imagePullPolicy` to `Always`. Alternatively, omit `imagePullPolicy` and use the `:latest` tag, or omit both `imagePullPolicy` and the tag; Kubernetes will then set the policy to `Always` when you submit the Pod. You can also enable the `AlwaysPullImages` admission controller.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/containers/images.md",
+          "text": "- Set the `imagePullPolicy` of the container to `Always`.\n- Omit the `imagePullPolicy` and use `:latest` as the tag for the image to use;\n  Kubernetes will set the policy to `Always` when you submit the Pod.\n- Omit the `imagePullPolicy` and the tag for the image to use;\n  Kubernetes will set the policy to `Always` when you submit the Pod.\n- Enable the [AlwaysPullImages](/docs/reference/access-authn-authz/admission-controllers/#alwayspullimages)\n  admission controller."
+        }
+      ],
+      "seconds": 2.0423143340012757,
+      "cost": 0.0006109199999999999,
+      "stats": {
+        "search": 0.3552122090040939,
+        "tries": 1,
+        "model": 1.6818366670049727,
+        "first_word": 0.5151661250129109,
+        "tokens_in": 3725,
+        "tokens_out": 111,
+        "total": 2.0423143340012757
+      }
+    },
+    {
+      "id": "q10",
+      "question": "How can my app find out its own pod's IP from inside the container?",
+      "answer": "Use the Downward API to expose the pod IP as an environment variable by setting `fieldPath: status.podIP` in the container's `env` definition. The pod IP is also written to `/etc/hosts` inside the container.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/network/validate-dual-stack.md",
+          "text": "You can also validate Pod IPs using the Downward API via the `status.podIPs` fieldPath.\nThe following snippet demonstrates how you can expose the Pod IPs via an environment variable\ncalled `MY_POD_IPS` within a container.\n\n```yaml\n        env:\n        - name: MY_POD_IPS\n          valueFrom:\n            fieldRef:\n              fieldPath: status.podIPs\n```"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/network/validate-dual-stack.md",
+          "text": "The Pod's IP addresses will also be written to `/etc/hosts` within a container."
+        }
+      ],
+      "seconds": 2.0964327080000658,
+      "cost": 0.0007224699999999999,
+      "stats": {
+        "search": 0.4103926249954384,
+        "tries": 1,
+        "model": 1.6783897080022143,
+        "first_word": 0.5173872500017751,
+        "tokens_in": 4453,
+        "tokens_out": 116,
+        "total": 2.0964327080000658
+      }
+    },
+    {
+      "id": "q11",
+      "question": "My PVC is too small. How do I make it bigger?",
+      "answer": "Edit the PVC object and specify a larger size in `.spec.resources.requests.storage`. This triggers expansion of the backing volume; a new PersistentVolume is never created. You can only expand a PVC if its StorageClass's `allowVolumeExpansion` field is set to true.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/storage/persistent-volumes.md",
+          "text": "To request a larger volume for a PVC, edit the PVC object and specify a larger\nsize. This triggers expansion of the volume that backs the underlying PersistentVolume. A\nnew PersistentVolume is never created to satisfy the claim. Instead, an existing volume is resized."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/storage/persistent-volumes.md",
+          "text": "You can only expand a PVC if its storage class's `allowVolumeExpansion` field is set to true."
+        }
+      ],
+      "seconds": 2.186794124994776,
+      "cost": 0.00065093,
+      "stats": {
+        "search": 0.5013976249902043,
+        "tries": 1,
+        "model": 1.6781552909960737,
+        "first_word": 0.5151769160002004,
+        "tokens_in": 3951,
+        "tokens_out": 124,
+        "total": 2.186794124994776
+      }
+    },
+    {
+      "id": "q12",
+      "question": "How do I use an image from a private registry in my pod?",
+      "answer": "Create a Secret of type `kubernetes.io/dockercfg` or `kubernetes.io/dockerconfigjson` in the same namespace as your Pod, then set the `imagePullSecrets` field on the Pod to reference that Secret. Only Pods that provide their own keys can access the private registry. If the Secret is missing or misspelled, the Pod may fail with `ImagePullBackOff` and report `FailedToRetrieveImagePullSecret`.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/containers/images.md",
+          "text": "Kubernetes supports specifying container image registry keys on a Pod.\nAll `imagePullSecrets` must be Secrets that exist in the same\n{{< glossary_tooltip term_id=\"namespace\" >}} as the\nPod. These Secrets must be of type `kubernetes.io/dockercfg` or `kubernetes.io/dockerconfigjson`."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/containers/images.md",
+          "text": "- [Specifying `imagePullSecrets` when you define a Pod](#specifying-imagepullsecrets-on-a-pod)\n\n  Only Pods which provide their own keys can access the private registry."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/configure-pod-container/pull-image-private-registry.md",
+          "text": "To pull the image from the private registry, Kubernetes needs credentials.\nThe `imagePullSecrets` field in the configuration file specifies that\nKubernetes should get the credentials from a Secret named `regcred`."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/configure-pod-container/pull-image-private-registry.md",
+          "text": "If you then see an event with the reason set to `FailedToRetrieveImagePullSecret`,\nKubernetes can't find a Secret with name (`regcred`, in this example).\n\nMake sure that the Secret you have specified exists, and that its name is spelled properly."
+        }
+      ],
+      "seconds": 3.4284417500020936,
+      "cost": 0.0005689,
+      "stats": {
+        "search": 0.31716166700061876,
+        "tries": 1,
+        "model": 3.104116749993409,
+        "first_word": 0.553097665993846,
+        "tokens_in": 3119,
+        "tokens_out": 215,
+        "total": 3.4284417500020936
+      }
+    },
+    {
+      "id": "q13",
+      "question": "How can my pod call a Service in another namespace?",
+      "answer": "Use a namespace-qualified DNS name: `<service-name>.<namespace>`, or the fully qualified domain name `<service-name>.<namespace>.svc.cluster.local`. A query without a namespace is limited to the pod's namespace.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/services-networking/dns-pod-service.md",
+          "text": "A DNS query may return different results based on the namespace of the Pod making\nit. DNS queries that don't specify a namespace are limited to the Pod's\nnamespace. Access Services in other namespaces by specifying it in the DNS query.\n\nFor example, consider a Pod in a `test` namespace. A `data` Service is in\nthe `prod` namespace.\n\nA query for `data` returns no results, because it uses the Pod's `test` namespace.\n\nA query for `data.prod` returns the intended result, because it specifies the\nnamespace."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/overview/working-with-objects/namespaces.md",
+          "text": "This entry is of the form `<service-name>.<namespace-name>.svc.cluster.local`, which means\nthat if a container only uses `<service-name>`, it will resolve to the service which\nis local to a namespace.  This is useful for using the same configuration across\nmultiple namespaces such as Development, Staging and Production.  If you want to reach\nacross namespaces, you need to use the fully qualified domain name (FQDN)."
+        }
+      ],
+      "seconds": 3.238904708006885,
+      "cost": 0.00077281,
+      "stats": {
+        "search": 1.3678543330024695,
+        "tries": 1,
+        "model": 1.862904833003995,
+        "first_word": 0.7111922500043875,
+        "tokens_in": 4798,
+        "tokens_out": 113,
+        "total": 3.238904708006885
+      }
+    },
+    {
+      "id": "q14",
+      "question": "How do I make a pod run only on nodes that have an SSD?",
+      "answer": "Add the label `ssd=true` to the nodes that have SSDs, then create a DaemonSet that uses a `nodeSelector` so it only runs Pods on nodes with the `ssd` label set to `\"true\"`.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/manage-daemon/pods-some-nodes.md",
+          "text": "Add the label `ssd=true` to the nodes which have SSDs."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/manage-daemon/pods-some-nodes.md",
+          "text": "Next, use a `nodeSelector` to ensure that the DaemonSet only runs Pods on nodes\nwith the `ssd` label set to `\"true\"`."
+        }
+      ],
+      "seconds": 2.522486834001029,
+      "cost": 0.0006177499999999999,
+      "stats": {
+        "search": 0.40551774999767076,
+        "tries": 1,
+        "model": 2.110276999999769,
+        "first_word": 0.6714199159905547,
+        "tokens_in": 3758,
+        "tokens_out": 115,
+        "total": 2.522486834001029
+      }
+    },
+    {
+      "id": "q15",
+      "question": "How can I limit the total CPU and memory that one namespace uses?",
+      "answer": "Use a ResourceQuota object to set quotas for the total amount of memory and CPU that can be used by all Pods running in a namespace. Create a namespace, then create a ResourceQuota in that namespace with kubectl apply -f <manifest> --namespace=<namespace>. The ResourceQuota can restrict the memory request total, memory limit total, CPU request total, and CPU limit total for all Pods in the namespace.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/administer-cluster/manage-resources/quota-memory-cpu-namespace.md",
+          "text": "This page shows how to set quotas for the total amount memory and CPU that\ncan be used by all Pods running in a {{< glossary_tooltip text=\"namespace\" term_id=\"namespace\" >}}.\nYou specify quotas in a\n[ResourceQuota](/docs/reference/kubernetes-api/core/resource-quota-v1/)"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/administer-cluster/manage-resources/quota-memory-cpu-namespace.md",
+          "text": "Create the ResourceQuota:\n\n```shell\nkubectl apply -f https://k8s.io/examples/admin/resource/quota-mem-cpu.yaml --namespace=quota-mem-cpu-example\n```"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/administer-cluster/manage-resources/quota-memory-cpu-namespace.md",
+          "text": "The ResourceQuota places these requirements on the quota-mem-cpu-example namespace:\n\n* For every Pod in the namespace, each container must have a memory request, memory limit, cpu request, and cpu limit.\n* The memory request total for all Pods in that namespace must not exceed 1 GiB.\n* The memory limit total for all Pods in that namespace must not exceed 2 GiB.\n* The CPU request total for all Pods in that namespace must not exceed 1 cpu.\n* The CPU limit total for all Pods in that namespace must not exceed 2 cpu."
+        }
+      ],
+      "seconds": 2.6799208329903195,
+      "cost": 0.00046087,
+      "stats": {
+        "search": 0.5017077499942388,
+        "tries": 1,
+        "model": 2.1723101250099717,
+        "first_word": 0.5120414580014767,
+        "tokens_in": 2521,
+        "tokens_out": 176,
+        "total": 2.6799208329903195
+      }
+    },
+    {
+      "id": "q16",
+      "question": "Which command runs a CronJob right now, without waiting for its schedule?",
+      "answer": "I could not find an answer to this in the Kubernetes docs for 1.38, 1.37, 1.36, 1.35.",
+      "quotes": [],
+      "seconds": 1.2525778749986785,
+      "cost": 0.0007991999999999999,
+      "stats": {
+        "search": 0.5297895839903504,
+        "tries": 1,
+        "model": 0.7165644159977091,
+        "first_word": 0.5882628749968717,
+        "tokens_in": 5281,
+        "tokens_out": 15,
+        "total": 1.2525778749986785
+      }
+    },
+    {
+      "id": "q17",
+      "question": "How do I check if a service account is allowed to list pods in another namespace?",
+      "answer": "Use kubectl auth can-i with --as set to the service account and -n set to the target namespace: kubectl auth can-i list pods --as=system:serviceaccount:<namespace>:<serviceaccount> -n <target-namespace>. You must be allowed to use impersonation for the global option --as.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubectl/generated/kubectl_auth/kubectl_auth_can-i.md",
+          "text": "# Check to see if service account \"foo\" of namespace \"dev\" can list pods in the namespace \"prod\"\n  # You must be allowed to use impersonation for the global option \"--as\"\n  kubectl auth can-i list pods --as=system:serviceaccount:dev:foo -n prod"
+        }
+      ],
+      "seconds": 3.0417144579987507,
+      "cost": 0.0006027200000000001,
+      "stats": {
+        "search": 0.4874096669955179,
+        "tries": 1,
+        "model": 2.5473858330078656,
+        "first_word": 1.2416469170129858,
+        "tokens_in": 3686,
+        "tokens_out": 106,
+        "total": 3.0417144579987507
+      }
+    },
+    {
+      "id": "q18",
+      "question": "Which command safely empties a node before maintenance, if the node also runs DaemonSet pods?",
+      "answer": "Use `kubectl drain --ignore-daemonsets <node name>` to safely evict all non-DaemonSet pods from the node before maintenance. DaemonSet pods are skipped so that drain can complete; they continue to run while you perform maintenance and are removed when the node is removed from the cluster.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/administer-cluster/safely-drain-node.md",
+          "text": "Next, tell Kubernetes to drain the node:\n\n```shell\nkubectl drain --ignore-daemonsets <node name>\n```"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/administer-cluster/safely-drain-node.md",
+          "text": "If there are pods managed by a DaemonSet, you will need to specify\n`--ignore-daemonsets` with `kubectl` to successfully drain the node. The `kubectl drain` subcommand on its own does not actually drain\na node of its DaemonSet pods:\nthe DaemonSet controller (part of the control plane) immediately replaces missing Pods with\nnew equivalent Pods. The DaemonSet controller also creates Pods that ignore unschedulable\ntaints, which allows the new Pods to launch onto a node that you are draining.\n\nDaemonSet Pods are typically node-local services such as networking, storage, or\nlog collection that need to remain on the node for as long as the node itself is\nrunning. Because the DaemonSet controller pins each Pod to a specific node and\nignores the unschedulable taint, evicting these Pods would only cause them to be\nrecreated on the same node. `--ignore-daemonsets` skips them so that drain can\ncomplete; the Pods continue to run while you perform maintenance and are removed\nwhen the node is removed from the cluster."
+        }
+      ],
+      "seconds": 2.495838749993709,
+      "cost": 0.00063391,
+      "stats": {
+        "search": 0.4865472909878008,
+        "tries": 1,
+        "model": 2.00286983299884,
+        "first_word": 0.5526449580065673,
+        "tokens_in": 3825,
+        "tokens_out": 128,
+        "total": 2.495838749993709
+      }
+    },
+    {
+      "id": "q19",
+      "question": "My last Deployment update broke the app. Which command brings back the version before it?",
+      "answer": "kubectl rollout undo deployment/nginx-deployment",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/controllers/deployment.md",
+          "text": "kubectl rollout undo deployment/nginx-deployment"
+        }
+      ],
+      "seconds": 2.0241158330027247,
+      "cost": 0.00060942,
+      "stats": {
+        "search": 0.41120858301292174,
+        "tries": 1,
+        "model": 1.6075667499972042,
+        "first_word": 1.17529333299899,
+        "tokens_in": 3903,
+        "tokens_out": 51,
+        "total": 2.0241158330027247
+      }
+    },
+    {
+      "id": "q20",
+      "question": "Which command copies a file from a pod to my computer?",
+      "answer": "kubectl cp <some-namespace>/<some-pod>:/tmp/foo /tmp/bar",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubectl/generated/kubectl_cp/_index.md",
+          "text": "kubectl cp <some-namespace>/<some-pod>:/tmp/foo /tmp/bar"
+        }
+      ],
+      "seconds": 3.841616416000761,
+      "cost": 0.00086132,
+      "stats": {
+        "search": 0.4716597910010023,
+        "tries": 1,
+        "model": 3.3594123749935534,
+        "first_word": 2.851969416005886,
+        "tokens_in": 5551,
+        "tokens_out": 61,
+        "total": 3.841616416000761
+      }
+    },
+    {
+      "id": "q21",
+      "question": "I changed a ConfigMap, but my pod still has the old values in its environment variables. Why?",
+      "answer": "Environment variables for a process running inside a Pod are not updated when the source ConfigMap changes; you must replace the existing Pods so the new ones run with the updated information.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tutorials/configuration/updating-configuration-via-a-configmap.md",
+          "text": "{{< alert color=\"info\" title=\"Note\" >}}\nAlthough the value of the key inside the ConfigMap has changed, the environment variable\nin the Pod still shows the earlier value. This is because environment variables for a\nprocess running inside a Pod are **not** updated when the source data changes; if you\nwanted to force an update, you would need to have Kubernetes replace your existing Pods.\nThe new Pods would then run with the updated information.\n{{< /alert >}}"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/configuration/configmap.md",
+          "text": "ConfigMaps consumed as environment variables are not updated automatically and require a pod restart."
+        }
+      ],
+      "seconds": 4.444342707996839,
+      "cost": 0.0017910699999999999,
+      "stats": {
+        "search": 1.7040804580028635,
+        "tries": 2,
+        "model": 2.7347110000118846,
+        "first_word": 0.955062833003467,
+        "tokens_in": 11295,
+        "tokens_out": 206,
+        "total": 4.444342707996839
+      }
+    },
+    {
+      "id": "q22",
+      "question": "My finished Jobs keep piling up. Why are they not deleted, and how do I fix it?",
+      "answer": "Finished Jobs are not deleted unless you set `.spec.ttlSecondsAfterFinished`; if unset, the TTL controller will not clean them up. Set it to a number of seconds, such as `100`, or to `0` for immediate deletion after the Job finishes. The TTL-after-finished controller is stable in v1.23 and deletes the Job cascadingly, including its dependent Pods, once the TTL expires.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/controllers/job.md",
+          "text": "### TTL mechanism for finished Jobs\n\n{{< feature-state for_k8s_version=\"v1.23\" state=\"stable\" >}}\n\nAnother way to clean up finished Jobs (either `Complete` or `Failed`)\nautomatically is to use a TTL mechanism provided by a\n[TTL controller](/docs/concepts/workloads/controllers/ttlafterfinished/) for\nfinished resources, by specifying the `.spec.ttlSecondsAfterFinished` field of\nthe Job."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/controllers/job.md",
+          "text": "If the field is set to `0`, the Job will be eligible to be automatically deleted\nimmediately after it finishes. If the field is unset, this Job won't be cleaned\nup by the TTL controller after it finishes."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/controllers/job.md",
+          "text": "When the TTL controller cleans up the Job, it will delete the Job cascadingly,\ni.e. delete its dependent objects, such as Pods, together with the Job. Note\nthat when the Job is deleted, its lifecycle guarantees, such as finalizers, will\nbe honored."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/controllers/job.md",
+          "text": "{{< feature-state for_k8s_version=\"v1.23\" state=\"stable\" >}}"
+        }
+      ],
+      "seconds": 6.065656417005812,
+      "cost": 0.00060847,
+      "stats": {
+        "search": 0.4143524170067394,
+        "tries": 1,
+        "model": 5.6437454169936245,
+        "first_word": 0.5424727499921573,
+        "tokens_in": 3364,
+        "tokens_out": 221,
+        "total": 6.065656417005812
+      }
+    },
+    {
+      "id": "q23",
+      "question": "My container was OOMKilled. What does that mean?",
+      "answer": "OOMKilled means the container tried to use more memory than its memory limit, so it was terminated. If the container can be restarted, the kubelet restarts it based on its restartPolicy.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/configuration/manage-resources-containers.md",
+          "text": "The `OOMKilled` reason shows that the container tried to use more memory than its limit."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/scheduling-eviction/node-pressure-eviction.md",
+          "text": "Unlike pod eviction, if a container is OOM killed, the kubelet can restart it\nbased on its `restartPolicy`."
+        }
+      ],
+      "seconds": 7.135185457998887,
+      "cost": 0.00067838,
+      "stats": {
+        "search": 1.1591209170001093,
+        "tries": 1,
+        "model": 5.967480499995872,
+        "first_word": 0.4678895410033874,
+        "tokens_in": 4181,
+        "tokens_out": 109,
+        "total": 7.135185457998887
+      }
+    },
+    {
+      "id": "q24",
+      "question": "My pod is stuck in Pending. How do I find out why?",
+      "answer": "Run `kubectl describe pod <pod-name>` and look at its events for messages from the scheduler about why it cannot schedule your pod. Common reasons include insufficient CPU or memory resources, or using `hostPort`, which limits scheduling to as many pods as there are nodes.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/debug/debug-application/debug-pods.md",
+          "text": "If a Pod is stuck in `Pending` it means that it can not be scheduled onto a node.\nGenerally this is because there are insufficient resources of one type or another\nthat prevent scheduling. Look at the output of the `kubectl describe ...` command above.\nThere should be messages from the scheduler about why it can not schedule your pod.\nReasons include:\n\n* **You don't have enough resources**: You may have exhausted the supply of CPU\n  or Memory in your cluster, in this case you need to delete Pods, adjust resource\n  requests, or add new nodes to your cluster. See [Compute Resources document](/docs/concepts/configuration/manage-resources-containers/)\n  for more information.\n\n* **You are using `hostPort`**: When you bind a Pod to a `hostPort` there are a\n  limited number of places that pod can be scheduled. In most cases, `hostPort`\n  is unnecessary, try using a Service object to expose your Pod.  If you do require\n  `hostPort` then you can only schedule as many Pods as there are nodes in your Kubernetes cluster."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/debug/debug-application/debug-running-pod.md",
+          "text": "To find out why the nginx-deployment-1370807587-fz9sd pod is not running, we can use `kubectl describe pod` on the pending Pod and look at its events:\n\n```shell\nkubectl describe pod nginx-deployment-1370807587-fz9sd\n```"
+        }
+      ],
+      "seconds": 2.9966316250065574,
+      "cost": 0.0006753,
+      "stats": {
+        "search": 1.3681391249992885,
+        "tries": 1,
+        "model": 1.6218359580088872,
+        "first_word": 0.5355155410070438,
+        "tokens_in": 4126,
+        "tokens_out": 120,
+        "total": 2.9966316250065574
+      }
+    },
+    {
+      "id": "q25",
+      "question": "My container keeps crashing and the logs start again after every restart. How can I see why the last one crashed?",
+      "answer": "Use `kubectl logs ${POD_NAME} -c ${CONTAINER_NAME} --previous` to see the previous container's crash log.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/debug/debug-application/debug-running-pod.md",
+          "text": "If your container has previously crashed, you can access the previous container's crash log with:\n\n```shell\nkubectl logs ${POD_NAME} -c ${CONTAINER_NAME} --previous\n```"
+        }
+      ],
+      "seconds": 1.8797812080010772,
+      "cost": 0.0006138499999999999,
+      "stats": {
+        "search": 0.4490592079964699,
+        "tries": 1,
+        "model": 1.4262891670077806,
+        "first_word": 0.6588280830037547,
+        "tokens_in": 3873,
+        "tokens_out": 70,
+        "total": 1.8797812080010772
+      }
+    },
+    {
+      "id": "q26",
+      "question": "My pods are running, but I get \"connection refused\" when I call their Service. What should I check?",
+      "answer": "Check that the Service is defined correctly, especially `spec.ports[]`, `targetPort`, `protocol`, and `selector`. Then verify the Service has EndpointSlices listing your Pods. From within a Pod, bypass the Service and call each Endpoint IP directly on the Pod port (9376) to confirm the Pods are actually serving. If they are, investigate kube-proxy.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/debug/debug-application/debug-service.md",
+          "text": "## Is the Service defined correctly?\n\nIt might sound silly, but you should really double and triple check that your\nService is correct and matches your Pod's port.  Read back your Service\nand verify it:\n\n```shell\nkubectl get service hostnames -o json\n```\n```json\n{\n    \"kind\": \"Service\",\n    \"apiVersion\": \"v1\",\n    \"metadata\": {\n        \"name\": \"hostnames\",\n        \"namespace\": \"default\",\n        \"uid\": \"428c8b6c-24bc-11e5-936d-42010af0a9bc\",\n        \"resourceVersion\": \"347189\",\n        \"creationTimestamp\": \"2015-07-07T15:24:29Z\",\n        \"labels\": {\n            \"app\": \"hostnames\"\n        }\n    },\n    \"spec\": {\n        \"ports\": [\n            {\n                \"name\": \"default\",\n                \"protocol\": \"TCP\",\n                \"port\": 80,\n                \"targetPort\": 9376,\n                \"nodePort\": 0\n            }\n        ],\n        \"selector\": {\n            \"app\": \"hostnames\"\n        },\n        \"clusterIP\": \"10.0.1.175\",\n        \"type\": \"ClusterIP\",\n        \"sessionAffinity\": \"None\"\n    },\n    \"status\": {\n        \"loadBalancer\": {}\n    }\n}\n```\n\n* Is the Service port you are trying to access listed in `spec.ports[]`?\n* Is the `targetPort` correct for your Pods (some Pods use a different port than the Service)?\n* If you meant to use a numeric port, is it a number (9376) or a string \"9376\"?\n* If you meant to use a named port, do your Pods expose a port with the same name?\n* Is the port's `protocol` correct for your Pods?"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/debug/debug-application/debug-service.md",
+          "text": "## Does the Service have any EndpointSlices?\n\nIf you got this far, you have confirmed that your Service is correctly\ndefined and is resolved by DNS.  Now let's check that the Pods you ran are\nactually being selected by the Service.\n\nEarlier you saw that the Pods were running.  You can re-check that:\n\n```shell\nkubectl get pods -l app=hostnames\n```\n```none\nNAME                        READY     STATUS    RESTARTS   AGE\nhostnames-632524106-bbpiw   1/1       Running   0          1h\nhostnames-632524106-ly40y   1/1       Running   0          1h\nhostnames-632524106-tlaok   1/1       Running   0          1h\n```\n\nThe `-l app=hostnames` argument is a label selector configured on the Service.\n\nThe \"AGE\" column says that these Pods are about an hour old, which implies that\nthey are running fine and not crashing.\n\nThe \"RESTARTS\" column says that these pods are not crashing frequently or being\nrestarted.  Frequent restarts could lead to intermittent connectivity issues.\nIf the restart count is high, read more about how to [debug pods](/docs/tasks/debug/debug-application/debug-pods).\n\nInside the Kubernetes system is a control loop which evaluates the selector of\nevery Service and saves the results into one or more EndpointSlice objects.\n\n```shell\nkubectl get endpointslices -l kubernetes.io/service-name=hostnames\n\nNAME              ADDRESSTYPE   PORTS   ENDPOINTS\nhostnames-ytpni   IPv4          9376    10.244.0.5,10.244.0.6,10.244.0.7\n```\n\nThis confirms that the EndpointSlice controller has found the correct Pods for\nyour Service.  If the `ENDPOINTS` column is `<none>`, you should check that\nthe `spec.selector` field of your Service actually selects for\n`metadata.labels` values on your Pods.  A common mistake is to have a typo or\nother error, such as the Service selecting for `app=hostnames`, but the\nDeployment specifying `run=hostnames`, as in versions previous to 1.18, where"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/debug/debug-application/debug-service.md",
+          "text": "## Are the Pods working?\n\nAt this point, you know that your Service exists and has selected your Pods.\nAt the beginning of this walk-through, you verified the Pods themselves.\nLet's check again that the Pods are actually working - you can bypass the\nService mechanism and go straight to the Pods, as listed by the Endpoints\nabove.\n\n{{< note >}}\nThese commands use the Pod port (9376), rather than the Service port (80).\n{{< /note >}}\n\nFrom within a Pod:\n\n```shell\nfor ep in 10.244.0.5:9376 10.244.0.6:9376 10.244.0.7:9376; do\n    wget -qO- $ep\ndone\n```\n\nThis should produce something like:\n\n```\nhostnames-632524106-bbpiw\nhostnames-632524106-ly40y\nhostnames-632524106-tlaok\n```\n\nYou expect each Pod in the endpoints list to return its own hostname.  If\nthis is not what happens (or whatever the correct behavior is for your own"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/debug/debug-application/debug-service.md",
+          "text": "## Is the kube-proxy working?\n\nIf you get here, your Service is running, has EndpointSlices, and your Pods\nare actually serving.  At this point, the whole Service proxy mechanism is\nsuspect.  Let's confirm it, piece by piece.\n\nThe default implementation of Services, and the one used on most clusters, is\nkube-proxy.  This is a program that runs on every node and configures one of a\nsmall set of mechanisms for providing the Service abstraction.  If your\ncluster does not use kube-proxy, the following sections will not apply, and you\nwill have to investigate whatever implementation of Services you are using."
+        }
+      ],
+      "seconds": 5.301721541007282,
+      "cost": 0.0007369599999999999,
+      "stats": {
+        "search": 0.34506204100034665,
+        "tries": 1,
+        "model": 4.950109416997293,
+        "first_word": 2.965558249998139,
+        "tokens_in": 4277,
+        "tokens_out": 203,
+        "total": 5.301721541007282
+      }
+    },
+    {
+      "id": "q27",
+      "question": "In 1.36, does maxUnavailable for StatefulSet updates work by default?",
+      "answer": "No. In 1.36, maxUnavailable for StatefulSet updates is disabled by default because the MaxUnavailableStatefulSet feature gate defaults to false starting in 1.35.4.",
+      "quotes": [
+        {
+          "version": "1.36",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/MaxUnavailableStatefulSet.md",
+          "text": "- stage: beta\n    defaultValue: false\n    fromVersion: \"1.35.4\""
+        },
+        {
+          "version": "1.36",
+          "file": "content/en/docs/concepts/workloads/controllers/statefulset.md",
+          "text": "{{< note >}}\nThe `maxUnavailable` field is in Beta stage and it is disabled by default.\n{{< /note >}}"
+        }
+      ],
+      "seconds": 3.0695665829989593,
+      "cost": 0.00051876,
+      "stats": {
+        "search": 1.4253167910064803,
+        "tries": 1,
+        "model": 1.6345579590124544,
+        "first_word": 0.7107700839987956,
+        "tokens_in": 3120,
+        "tokens_out": 108,
+        "total": 3.0695665829989593
+      }
+    },
+    {
+      "id": "q28",
+      "question": "In 1.37, do I need to turn on a feature gate to set a custom stop signal for a container?",
+      "answer": "Yes. In 1.37, you must enable the ContainerStopSignals feature gate to configure a custom stop signal for a container. The feature gate is alpha and disabled by default, starting in 1.33.",
+      "quotes": [
+        {
+          "version": "1.37",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/ContainerStopSignals.md",
+          "text": "stages:\n  - stage: alpha \n    defaultValue: false\n    fromVersion: \"1.33\"\n---\nEnables usage of the StopSignal lifecycle for containers for configuring custom stop signals using which the containers would be stopped."
+        },
+        {
+          "version": "1.37",
+          "file": "content/en/docs/concepts/workloads/pods/pod-termination.md",
+          "text": "{{< feature-state feature_gate_name=\"ContainerStopSignals\" >}}\n\nIf the `ContainerStopSignals` feature gate is enabled, you can configure a custom stop signal\nfor your containers from the container Lifecycle. We require the Pod's `spec.os.name` field\nto be present as a requirement for defining stop signals in the container lifecycle."
+        }
+      ],
+      "seconds": 3.2284346660017036,
+      "cost": 0.00044782999999999997,
+      "stats": {
+        "search": 0.33405220799613744,
+        "tries": 1,
+        "model": 2.8860270000004675,
+        "first_word": 0.5191230000054929,
+        "tokens_in": 2644,
+        "tokens_out": 109,
+        "total": 3.2284346660017036
+      }
+    },
+    {
+      "id": "q29",
+      "question": "We run kube-proxy in ipvs mode on 1.38. Is that still a good idea?",
+      "answer": "No. The `ipvs` proxy mode is deprecated in Kubernetes v1.38. Support for `ipvs` mode will be disabled by default from Kubernetes v1.40 (you can re-enable it with the `KubeProxyIPVS` feature gate); `ipvs` mode will be fully removed in Kubernetes v1.43. The `nftables` proxy mode is recommended as a replacement for `ipvs`.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/networking/virtual-ips.md",
+          "text": "{{< feature-state for_k8s_version=\"v1.35\" state=\"deprecated\" >}}\n\n_This proxy mode is only available on Linux nodes._\n\n**The `ipvs` proxy mode is deprecated**. Support for `ipvs` mode will be disabled by default from Kubernetes v1.40 (you can re-enable it with the `KubeProxyIPVS`\n[feature gate](/docs/reference/command-line-tools-reference/feature-gates/));\n`ipvs` mode will be fully removed in Kubernetes v1.43."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/networking/virtual-ips.md",
+          "text": "The `nftables` proxy mode (described below) is essentially a\nreplacement for both the `iptables` and `ipvs` modes, with better\nperformance than either of them, and is recommended as a replacement\nfor `ipvs`. If you are deploying onto Linux systems that are too old"
+        }
+      ],
+      "seconds": 2.5072752499982016,
+      "cost": 0.00073895,
+      "stats": {
+        "search": 0.45661454199580476,
+        "tries": 1,
+        "model": 2.0447312500036787,
+        "first_word": 0.5176096670038532,
+        "tokens_in": 4425,
+        "tokens_out": 160,
+        "total": 2.5072752499982016
+      }
+    },
+    {
+      "id": "q30",
+      "question": "Can I leave swap turned on for a Linux node in 1.38?",
+      "answer": "Yes, but you must configure the kubelet to allow it. By default, the kubelet will not start on a Linux node that has swap enabled. To allow swap, set `failSwapOn` to false and set `memorySwap.swapBehavior` to `LimitedSwap` or `WorkloadControlledSwap`.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/cluster-administration/swap-memory-management.md",
+          "text": "* Linux nodes support swap; you need to configure each node to enable it.\n  By default, the kubelet will **not** start on a Linux node that has swap enabled."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/node/swap-behavior.md",
+          "text": "To allow Kubernetes workloads to use swap, on a Linux node,\nyou must disable the kubelet's default behavior of failing when swap is detected,\nand specify memory-swap behavior as `LimitedSwap` or `WorkloadControlledSwap`:"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tutorials/cluster-management/provision-swap-memory.md",
+          "text": "- set `failSwapOn` to false\n- set `memorySwap.swapBehavior` to LimitedSwap\n\n```yaml\n # this fragment goes into the kubelet's configuration file\n failSwapOn: false\n memorySwap:\n     swapBehavior: LimitedSwap"
+        }
+      ],
+      "seconds": 2.204032790992642,
+      "cost": 0.0005911199999999999,
+      "stats": {
+        "search": 0.39826670799811836,
+        "tries": 1,
+        "model": 1.7982489159912802,
+        "first_word": 0.5341455829911865,
+        "tokens_in": 3452,
+        "tokens_out": 156,
+        "total": 2.204032790992642
+      }
+    },
+    {
+      "id": "q31",
+      "question": "Can I mount a container image as a volume in 1.36 without turning on a feature gate?",
+      "answer": "Yes. In Kubernetes 1.36, the ImageVolume feature gate is stable and enabled by default, so you can mount a container image as a read-only volume without turning on a feature gate.",
+      "quotes": [
+        {
+          "version": "1.36",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/ImageVolume.md",
+          "text": "- stage: stable\n    defaultValue: true\n    fromVersion: \"1.36\""
+        },
+        {
+          "version": "1.36",
+          "file": "content/en/docs/concepts/storage/volumes.md",
+          "text": "{{< feature-state feature_gate_name=\"ImageVolume\" >}}"
+        },
+        {
+          "version": "1.36",
+          "file": "content/en/docs/concepts/storage/volumes.md",
+          "text": "mounted in a single directory (`spec.containers[*].volumeMounts[*].mountPath`)\nand will be mounted read-only."
+        }
+      ],
+      "seconds": 3.135843083000509,
+      "cost": 0.00050319,
+      "stats": {
+        "search": 0.3224112080060877,
+        "tries": 1,
+        "model": 2.806907082995167,
+        "first_word": 0.463698416002444,
+        "tokens_in": 2941,
+        "tokens_out": 132,
+        "total": 3.135843083000509
+      }
+    },
+    {
+      "id": "q32",
+      "question": "We are on 1.35. Can I change the CPU of a running pod without recreating it?",
+      "answer": "Yes. On Kubernetes 1.35, you can change the CPU of a running Pod without recreating it using in-place Pod resize. Update the desired CPU requests and limits via `kubectl patch`, `kubectl apply`, or `kubectl edit` targeting the Pod's `resize` subresource; the Kubelet will attempt to resize the container when desired resources differ from allocated resources. The `--subresource resize` argument requires `kubectl` client version v1.32.0 or later.",
+      "quotes": [
+        {
+          "version": "1.35",
+          "file": "content/en/docs/tasks/configure-pod-container/resize-container-resources.md",
+          "text": "This page explains how to change the CPU and memory resource requests and limits\nassigned to a container *without recreating the Pod*."
+        },
+        {
+          "version": "1.35",
+          "file": "content/en/docs/tasks/configure-pod-container/resize-container-resources.md",
+          "text": "* **Triggering a Resize:** You can request a resize by updating the desired `requests`\n  and `limits` in the Pod's specification.\n  This is typically done using `kubectl patch`, `kubectl apply`, or `kubectl edit`\n  targeting the Pod's `resize` subresource.\n  When the desired resources don't match the allocated resources,\n  the Kubelet will attempt to resize the container."
+        },
+        {
+          "version": "1.35",
+          "file": "content/en/docs/tasks/configure-pod-container/resize-container-resources.md",
+          "text": "{{< note >}}\nThe `--subresource resize` command line argument requires `kubectl` client version v1.32.0 or later.\nOlder versions will report an `invalid subresource` error.\n{{< /note >}}"
+        }
+      ],
+      "seconds": 5.934911874996033,
+      "cost": 0.0007643799999999998,
+      "stats": {
+        "search": 0.41477183300594334,
+        "tries": 1,
+        "model": 5.513038916004007,
+        "first_word": 3.745369832991855,
+        "tokens_in": 4488,
+        "tokens_out": 194,
+        "total": 5.934911874996033
+      }
+    },
+    {
+      "id": "q33",
+      "question": "I am upgrading from 1.36 to 1.37. Does the default for SELinuxMount change?",
+      "answer": "Yes. In 1.36, SELinuxMount is disabled by default. In 1.37, it is enabled by default.",
+      "quotes": [
+        {
+          "version": "1.36",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/SELinuxMount.md",
+          "text": "defaultValue: false\n    fromVersion: \"1.33\""
+        },
+        {
+          "version": "1.37",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/SELinuxMount.md",
+          "text": "defaultValue: true\n    fromVersion: \"1.37\""
+        }
+      ],
+      "seconds": 2.505644791992381,
+      "cost": 0.00062421,
+      "stats": {
+        "search": 1.2935820830025477,
+        "tries": 1,
+        "model": 1.2021787499979837,
+        "first_word": 0.5145721669978229,
+        "tokens_in": 3870,
+        "tokens_out": 93,
+        "total": 2.505644791992381
+      }
+    },
+    {
+      "id": "q34",
+      "question": "Since which version are user namespaces for pods stable?",
+      "answer": "User namespaces for pods are stable since Kubernetes 1.36.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/UserNamespacesSupport.md",
+          "text": "- stage: stable\n    locked: true\n    defaultValue: true\n    fromVersion: \"1.36\""
+        }
+      ],
+      "seconds": 2.4507233339973027,
+      "cost": 0.00060918,
+      "stats": {
+        "search": 0.4795581670041429,
+        "tries": 1,
+        "model": 1.9650900420092512,
+        "first_word": 0.5689826250018086,
+        "tokens_in": 3892,
+        "tokens_out": 54,
+        "total": 2.4507233339973027
+      }
+    },
+    {
+      "id": "q35",
+      "question": "We are moving from 1.37 to 1.38. Is setting resources for a whole pod still a beta feature?",
+      "answer": "No. In Kubernetes 1.38, setting resources for a whole pod is stable and locked, not beta. In 1.37 it was beta.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/PodLevelResources.md",
+          "text": "- stage: stable\n    defaultValue: true\n    locked: true\n    fromVersion: \"1.38\""
+        },
+        {
+          "version": "1.37",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/PodLevelResources.md",
+          "text": "- stage: beta\n    defaultValue: true\n    fromVersion: \"1.34\"\n---"
+        }
+      ],
+      "seconds": 6.6035695419996046,
+      "cost": 0.00052634,
+      "stats": {
+        "search": 0.3538414579961682,
+        "tries": 1,
+        "model": 6.242215416001272,
+        "first_word": 0.5446936250082217,
+        "tokens_in": 3205,
+        "tokens_out": 97,
+        "total": 6.6035695419996046
+      }
+    },
+    {
+      "id": "q36",
+      "question": "Is NodeLogQuery stable in 1.35? What about 1.36?",
+      "answer": "NodeLogQuery is not stable in 1.35; it is beta with defaultValue false. In 1.36 it is stable with defaultValue true.",
+      "quotes": [
+        {
+          "version": "1.35",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/NodeLogQuery.md",
+          "text": "- stage: beta\n    defaultValue: false\n    fromVersion: \"1.30\"\n---"
+        },
+        {
+          "version": "1.36",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/NodeLogQuery.md",
+          "text": "- stage: stable\n    defaultValue: true\n    fromVersion: \"1.36\""
+        }
+      ],
+      "seconds": 3.1242457920016022,
+      "cost": 0.00047461000000000004,
+      "stats": {
+        "search": 1.1416176670027198,
+        "tries": 1,
+        "model": 1.9750310419913149,
+        "first_word": 0.5533575839945115,
+        "tokens_in": 2857,
+        "tokens_out": 98,
+        "total": 3.1242457920016022
+      }
+    },
+    {
+      "id": "q37",
+      "question": "Can the HorizontalPodAutoscaler scale my app down to zero pods?",
+      "answer": "Yes, but only when using custom or external metrics, not resource metrics such as CPU or memory. You set spec.minReplicas to 0, and the HPAScaleToZero feature gate must be enabled on both kube-apiserver and kube-controller-manager. The feature gate is enabled by default in 1.37 and 1.38; before 1.37 it was alpha and disabled by default.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale.md",
+          "text": "For HorizontalPodAutoscalers that scale on [custom](#scaling-on-custom-metrics) (object) or\nexternal metrics, you can set `spec.minReplicas` to `0`. The workload is then scaled all the way\ndown to zero replicas when there is no load, and scaled back up when the metric indicates that at\nleast one replica is needed. This is useful for workloads that are idle for long periods and\nexpensive to keep running, such as consumers of an occasionally used queue or jobs that require\ndedicated hardware like GPUs.\n\nScaling to zero is only supported for object and external metrics. It is not available for\nresource metrics (such as CPU or memory utilization), because those can only be measured on\nrunning Pods. Setting `minReplicas: 0` requires at least one object or external metric to be\nconfigured; the API server rejects the HorizontalPodAutoscaler otherwise."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale.md",
+          "text": "This behavior is controlled by the `HPAScaleToZero`\n[feature gate](/docs/reference/command-line-tools-reference/feature-gates/), which is enabled by\ndefault. The feature gate must be enabled on both the\n{{< glossary_tooltip text=\"kube-apiserver\" term_id=\"kube-apiserver\" >}} (which allows\n`minReplicas: 0`) and the\n{{< glossary_tooltip text=\"kube-controller-manager\" term_id=\"kube-controller-manager\" >}}\n(which performs the scaling)."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/HPAScaleToZero.md",
+          "text": "stages:\n  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.16\"\n    toVersion: \"1.36\"\n  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.37\"\n---"
+        }
+      ],
+      "seconds": 2.7106769579986576,
+      "cost": 0.0006707999999999999,
+      "stats": {
+        "search": 0.6092846660030773,
+        "tries": 1,
+        "model": 2.0926157499925466,
+        "first_word": 0.5661329169961391,
+        "tokens_in": 3908,
+        "tokens_out": 180,
+        "total": 2.7106769579986576
+      }
+    },
+    {
+      "id": "q38",
+      "question": "Is MutatingAdmissionPolicy turned on by default?",
+      "answer": "MutatingAdmissionPolicy is not turned on by default in Kubernetes 1.35, but it is turned on by default in Kubernetes 1.36, 1.37, and 1.38.",
+      "quotes": [
+        {
+          "version": "1.35",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/MutatingAdmissionPolicy.md",
+          "text": "defaultValue: false\n    fromVersion: \"1.34\""
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/MutatingAdmissionPolicy.md",
+          "text": "defaultValue: true\n    fromVersion: \"1.36\""
+        }
+      ],
+      "seconds": 2.181469167000614,
+      "cost": 0.0005002,
+      "stats": {
+        "search": 0.4736400420079008,
+        "tries": 1,
+        "model": 1.7003704579983605,
+        "first_word": 0.4972342499968363,
+        "tokens_in": 2990,
+        "tokens_out": 110,
+        "total": 2.181469167000614
+      }
+    },
+    {
+      "id": "q39",
+      "question": "Can I use the Recreate update strategy for a StatefulSet?",
+      "answer": "Yes. In 1.38, set `.spec.updateStrategy.type` to `Recreate`; the `StatefulSetRecreateStrategy` feature gate is enabled by default. In 1.37, the same setting works only if you enable the `StatefulSetRecreateStrategy` feature gate on both the kube-controller-manager and the kube-apiserver, because it is an alpha feature.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/controllers/statefulset.md",
+          "text": "When a StatefulSet's `.spec.updateStrategy.type` is set to `Recreate`, the StatefulSet\ncontroller deletes all of the StatefulSet's Pods at once and waits for them to terminate\ncompletely before creating any new Pods from the updated `.spec.template`. Unlike"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/controllers/statefulset.md",
+          "text": "This feature is in beta, and the `StatefulSetRecreateStrategy`\n[feature gate](/docs/reference/command-line-tools-reference/feature-gates/#StatefulSetRecreateStrategy)\nis enabled by default. To turn off this strategy, disable the feature gate on both the\nkube-controller-manager and the kube-apiserver."
+        },
+        {
+          "version": "1.37",
+          "file": "content/en/docs/concepts/workloads/controllers/statefulset.md",
+          "text": "When a StatefulSet's `.spec.updateStrategy.type` is set to `Recreate`, the StatefulSet\ncontroller deletes all of the StatefulSet's Pods at once and waits for them to terminate\ncompletely before creating any new Pods from the updated `.spec.template`. Unlike"
+        },
+        {
+          "version": "1.37",
+          "file": "content/en/docs/concepts/workloads/controllers/statefulset.md",
+          "text": "Because this is an alpha feature, you must enable the `StatefulSetRecreateStrategy`\n[feature gate](/docs/reference/command-line-tools-reference/feature-gates/#StatefulSetRecreateStrategy)\non the kube-controller-manager and the kube-apiserver to use this strategy."
+        }
+      ],
+      "seconds": 3.4898662500054343,
+      "cost": 0.0005789,
+      "stats": {
+        "search": 0.47711350000463426,
+        "tries": 1,
+        "model": 3.003431457997067,
+        "first_word": 0.5262404579989379,
+        "tokens_in": 3217,
+        "tokens_out": 205,
+        "total": 3.4898662500054343
+      }
+    },
+    {
+      "id": "q40",
+      "question": "Can I still use a gitRepo volume?",
+      "answer": "In Kubernetes 1.38, the gitRepo volume driver is not included and cannot be used. The last version that provided a way to use this driver was Kubernetes v1.35, where it was disabled by default but could be enabled with the GitRepoVolumeDriver feature gate. In 1.36 and later, gitRepo is disabled and not available.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/storage/volume-types.md",
+          "text": "Kubernetes {{< skew latestVersion >}} does *not* include the `gitRepo` volume\ndriver. The last version that provided a way to use this driver was Kubernetes\nv1.35, and it has been deprecated since the [v1.11](/releases/1.11) minor\nrelease."
+        },
+        {
+          "version": "1.36",
+          "file": "content/en/docs/concepts/storage/volumes.md",
+          "text": "Kubernetes {{< skew latestVersion >}} does *not* include the `gitRepo` volume\ndriver. The last version that provided a way to use this driver was Kubernetes\nv1.35, and it has been deprecated since the [v1.11](/releases/1.11) minor\nrelease."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/GitRepoVolumeDriver.md",
+          "text": "This controls if the `gitRepo` volume plugin is supported or not.\nThe `gitRepo` volume plugin is disabled by default starting v1.33 release."
+        }
+      ],
+      "seconds": 3.8144448329985607,
+      "cost": 0.0006948400000000001,
+      "stats": {
+        "search": 1.2694328329962445,
+        "tries": 1,
+        "model": 2.533683708999888,
+        "first_word": 0.547034208997502,
+        "tokens_in": 4109,
+        "tokens_out": 167,
+        "total": 3.8144448329985607
+      }
+    },
+    {
+      "id": "q41",
+      "question": "Can I change the CPU and memory of a suspended Job?",
+      "answer": "Yes. You can modify the pod template of a suspended Job to change the resource requirements of its Pods, including CPU and memory requests or limits. This is done through the MutablePodResourcesForSuspendedJobs feature, and the client making the change does not need to be a cluster administrator. This is different from in-place Pod resize, which updates resources for Pods that are already running.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/controllers/job.md",
+          "text": "{{< feature-state feature_gate_name=\"MutablePodResourcesForSuspendedJobs\" >}}\n\nA cluster administrator can define admission controls in Kubernetes, modifying the resource requests or limits for a Job, based on policy rules.\n\nWith this feature, Kubernetes also lets you modify the pod template of a [suspended job](#suspending-a-job), to change the resource requirements of the Pods in the Job.\nThis is different from _in-place Pod resize_ which lets you update resources, one Pod at a time, for Pods that are already running.\n\nThe client that sets the new resource requests or limits can be different from the client that initially created the Job, and does not need to be a cluster administrator."
+        }
+      ],
+      "seconds": 2.0688780000054976,
+      "cost": 0.0007426900000000001,
+      "stats": {
+        "search": 0.34977825000532903,
+        "tries": 1,
+        "model": 1.7112955000047805,
+        "first_word": 0.5064264579996234,
+        "tokens_in": 4569,
+        "tokens_out": 122,
+        "total": 2.0688780000054976
+      }
+    },
+    {
+      "id": "q42",
+      "question": "What is the difference between ClusterIP, NodePort and LoadBalancer?",
+      "answer": "ClusterIP allocates a cluster-internal IP address for load-balancing to endpoints and is only accessible inside the cluster. NodePort builds on ClusterIP and allocates a port on every node which routes to the same endpoints as the clusterIP, making the service accessible from outside the cluster using NodeIP:NodePort. LoadBalancer builds on NodePort and creates an external load-balancer (if supported in the current cloud) which routes to the same endpoints as the clusterIP.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubernetes-api/core/service-v1.md",
+          "text": "<td>type determines how the Service is exposed. Defaults to ClusterIP. Valid options are ExternalName, ClusterIP, NodePort, and LoadBalancer. \"ClusterIP\" allocates a cluster-internal IP address for load-balancing to endpoints. Endpoints are determined by the selector or if that is not specified, by manual construction of an Endpoints object or EndpointSlice objects. If clusterIP is \"None\", no virtual IP is allocated and the endpoints are published as a set of endpoints rather than a virtual IP. \"NodePort\" builds on ClusterIP and allocates a port on every node which routes to the same endpoints as the clusterIP. \"LoadBalancer\" builds on NodePort and creates an external load-balancer (if supported in the current cloud) which routes to the same endpoints as the clusterIP. \"ExternalName\" aliases this service to the specified externalName. Several other fields do not apply to ExternalName services. More info: https://kubernetes.io/docs/concepts/services-networking/service/#publishing-services-service-types<br/><br/>Possible enum values:<br/> - `\"ClusterIP\"` means a service will only be accessible inside the cluster, via the cluster IP.<br/> - `\"ExternalName\"` means a service consists of only a reference to an external name that kubedns or equivalent will return as a CNAME record, with no exposing or proxying of any pods involved.<br/> - `\"LoadBalancer\"` means a service will be exposed via an external load balancer (if the cloud provider supports it), in addition to 'NodePort' type.<br/> - `\"NodePort\"` means a service will be exposed on one port of every node, in addition to 'ClusterIP' type.</td>"
+        }
+      ],
+      "seconds": 2.062189459000365,
+      "cost": 0.0006533499999999999,
+      "stats": {
+        "search": 0.4279976249963511,
+        "tries": 1,
+        "model": 1.6279091670003254,
+        "first_word": 0.5146239169989713,
+        "tokens_in": 3917,
+        "tokens_out": 140,
+        "total": 2.062189459000365
+      }
+    },
+    {
+      "id": "q43",
+      "question": "What is the difference between an init container and a sidecar container?",
+      "answer": "Init containers run to completion before the main application container starts, while sidecar containers run concurrently with the main container throughout the Pod lifecycle. Init containers do not support lifecycle, livenessProbe, readinessProbe, or startupProbe, whereas sidecar containers support all these probes. Init containers cannot exchange messages with the app container; data passing is one-way, such as through an emptyDir volume. Sidecar containers can interact directly with the main application containers because they share the same network and can optionally share volumes.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/pods/init-containers.md",
+          "text": "Init containers run and complete their tasks before the main application container starts.\nUnlike [sidecar containers](/docs/concepts/workloads/pods/sidecar-containers),\ninit containers are not continuously running alongside the main containers.\n\nInit containers run to completion sequentially, and the main container does not start\nuntil all the init containers have successfully completed.\n\ninit containers do not support `lifecycle`, `livenessProbe`, `readinessProbe`, or\n`startupProbe` whereas sidecar containers support all these [probes](/docs/concepts/workloads/pods/probes/#types-of-probe) to control their lifecycle."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/pods/init-containers.md",
+          "text": "Init containers share the same resources (CPU, memory, network) with the main application\ncontainers but do not interact directly with them. They can, however, use shared volumes\nfor data exchange."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/pods/sidecar-containers.md",
+          "text": "Init containers stop before the main containers start up, so init containers cannot\nexchange messages with the app container in a Pod. Any data passing is one-way\n(for example, an init container can put information inside an `emptyDir` volume)."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/pods/sidecar-containers.md",
+          "text": "Sidecar containers can interact directly with the main application containers, because\nlike init containers they always share the same network, and can optionally also share\nvolumes (filesystems)."
+        }
+      ],
+      "seconds": 8.148603624998941,
+      "cost": 0.00058113,
+      "stats": {
+        "search": 0.3754745839978568,
+        "tries": 1,
+        "model": 7.7659409580082865,
+        "first_word": 0.566227750008693,
+        "tokens_in": 3188,
+        "tokens_out": 219,
+        "total": 8.148603624998941
+      }
+    },
+    {
+      "id": "q44",
+      "question": "When should I use a StatefulSet and when a Deployment?",
+      "answer": "Use a StatefulSet when your application requires stable, unique network identifiers, stable persistent storage, ordered graceful deployment and scaling, or ordered automated rolling updates. Use a Deployment for stateless services where scaling up and down the number of replicas and rolling out updates are more important than controlling exactly which host the Pod runs on.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/controllers/statefulset.md",
+          "text": "StatefulSets are valuable for applications that require one or more of the\nfollowing:\n\n* Stable, unique network identifiers.\n* Stable, persistent storage.\n* Ordered, graceful deployment and scaling.\n* Ordered, automated rolling updates.\n\nIn the above, stable is synonymous with persistence across Pod (re)scheduling.\nIf an application doesn't require any stable identifiers or ordered deployment,\ndeletion, or scaling, you should deploy your application using a workload object\nthat provides a set of stateless replicas."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/controllers/daemonset.md",
+          "text": "Use a Deployment for stateless services, like frontends, where scaling up and down the\nnumber of replicas and rolling out updates are more important than controlling exactly which host\nthe Pod runs on.  Use a DaemonSet when it is important that a copy of a Pod always run on\nall or certain hosts, if the DaemonSet provides node-level functionality that allows other Pods to run correctly on that particular node."
+        }
+      ],
+      "seconds": 3.2830160000012256,
+      "cost": 0.00055366,
+      "stats": {
+        "search": 1.249221750011202,
+        "tries": 1,
+        "model": 2.026499875006266,
+        "first_word": 0.6749226250103675,
+        "tokens_in": 3290,
+        "tokens_out": 128,
+        "total": 3.2830160000012256
+      }
+    },
+    {
+      "id": "q45",
+      "question": "What happens when a liveness probe fails, and what happens when a readiness probe fails?",
+      "answer": "When a liveness probe fails, the kubelet kills the container and the container is subjected to its restart policy. When a readiness probe fails, the kubelet marks the container as not ready and the Pod stops receiving traffic from matching Services.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/pods/probes.md",
+          "text": "`Failure`\n: The container failed the diagnostic. For liveness and startup probes, the\n  kubelet kills the container, and the container is subjected to its\n  [restart policy](/docs/concepts/workloads/pods/pod-lifecycle/#restart-policy).\n  For readiness probes, the kubelet marks the container as not ready, and the\n  Pod stops receiving traffic from matching Services."
+        }
+      ],
+      "seconds": 1.9879962089908076,
+      "cost": 0.00056687,
+      "stats": {
+        "search": 0.3888488749944372,
+        "tries": 1,
+        "model": 1.5939966250007274,
+        "first_word": 0.46042566699907184,
+        "tokens_in": 3494,
+        "tokens_out": 91,
+        "total": 1.9879962089908076
+      }
+    },
+    {
+      "id": "q46",
+      "question": "What is the difference between Kubernetes and Apache Mesos?",
+      "answer": "I could not find an answer to this in the Kubernetes docs for 1.38, 1.37, 1.36, 1.35.",
+      "quotes": [],
+      "seconds": 1.247732082993025,
+      "cost": 0.00048330000000000004,
+      "stats": {
+        "search": 0.517199541995069,
+        "tries": 1,
+        "model": 0.7234865829959745,
+        "first_word": 0.5164307499944698,
+        "tokens_in": 3175,
+        "tokens_out": 15,
+        "total": 1.247732082993025
+      }
+    },
+    {
+      "id": "q47",
+      "question": "Helm says \"another operation (install/upgrade/rollback) is in progress\". How do I fix it?",
+      "answer": "I could not find an answer to this in the Kubernetes docs for 1.38, 1.37, 1.36, 1.35.",
+      "quotes": [],
+      "seconds": 0.9802152499905787,
+      "cost": 0.00069315,
+      "stats": {
+        "search": 0.41505741600121837,
+        "tries": 1,
+        "model": 0.5585549169918522,
+        "first_word": 0.5082683340006042,
+        "tokens_in": 4574,
+        "tokens_out": 15,
+        "total": 0.9802152499905787
+      }
+    },
+    {
+      "id": "q48",
+      "question": "How much does it cost per month to run a Kubernetes cluster on AWS?",
+      "answer": "I could not find an answer to this in the Kubernetes docs for 1.38, 1.37, 1.36, 1.35.",
+      "quotes": [],
+      "seconds": 1.088555374997668,
+      "cost": 0.00054915,
+      "stats": {
+        "search": 0.43621916700794827,
+        "tries": 1,
+        "model": 0.6470421660051215,
+        "first_word": 0.5132784580055159,
+        "tokens_in": 3614,
+        "tokens_out": 15,
+        "total": 1.088555374997668
+      }
+    },
+    {
+      "id": "q49",
+      "question": "Is HPAScaleToZero stable in 1.39?",
+      "answer": "I only have the Kubernetes docs for 1.38, 1.37, 1.36, 1.35, so I can't answer for 1.39.",
+      "quotes": [],
+      "seconds": 0.00013825000496581197,
+      "cost": 0.0,
+      "stats": {
+        "search": 0,
+        "tries": 0,
+        "model": 0,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "total": 0.00013825000496581197
+      }
+    },
+    {
+      "id": "q50",
+      "question": "How many namespaces can one Kubernetes cluster have at most?",
+      "answer": "I could not find an answer to this in the Kubernetes docs for 1.38, 1.37, 1.36, 1.35.",
+      "quotes": [],
+      "seconds": 1.311409834001097,
+      "cost": 0.0006067499999999999,
+      "stats": {
+        "search": 0.38637287500023376,
+        "tries": 1,
+        "model": 0.9184581669978797,
+        "first_word": 0.5842535840056371,
+        "tokens_in": 3998,
+        "tokens_out": 15,
+        "total": 1.311409834001097
+      }
+    },
+    {
+      "id": "q51",
+      "question": "Pods stuck in Terminating status",
+      "answer": "A Pod stuck in `Terminating` means a deletion was issued but the control plane cannot delete the Pod object. This typically happens if the Pod has a finalizer and an admission webhook prevents the control plane from removing the finalizer. Check for ValidatingWebhookConfiguration or MutatingWebhookConfiguration targeting `UPDATE` operations for `pods` resources. If the webhook is third-party, use the latest version, disable it for `UPDATE` operations, or report an issue to the provider. If you authored the webhook, ensure mutating webhooks never change immutable fields on `UPDATE` and validating webhooks allow Pods with existing violations to pass validation.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/debug/debug-application/debug-pods.md",
+          "text": "If a Pod is stuck in the `Terminating` state, it means that a deletion has been\nissued for the Pod, but the control plane is unable to delete the Pod object.\n\nThis typically happens if the Pod has a [finalizer](/docs/concepts/overview/working-with-objects/finalizers/)\nand there is an [admission webhook](/docs/reference/access-authn-authz/extensible-admission-controllers/)\ninstalled in the cluster that prevents the control plane from removing the\nfinalizer."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/debug/debug-application/debug-pods.md",
+          "text": "To identify this scenario, check if your cluster has any\nValidatingWebhookConfiguration or MutatingWebhookConfiguration that target\n`UPDATE` operations for `pods` resources."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/debug/debug-application/debug-pods.md",
+          "text": "If the webhook is provided by a third-party:\n- Make sure you are using the latest version.\n- Disable the webhook for `UPDATE` operations.\n- Report an issue with the corresponding provider."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/debug/debug-application/debug-pods.md",
+          "text": "If you are the author of the webhook:\n- For a mutating webhook, make sure it never changes immutable fields on\n  `UPDATE` operations. For example, changes to containers are usually not allowed.\n- For a validating webhook, make sure that your validation policies only apply\n  to new changes. In other words, you should allow Pods with existing violations\n  to pass validation. This allows Pods that were created before the validating\n  webhook was installed to continue running."
+        }
+      ],
+      "seconds": 2.94288933298958,
+      "cost": 0.00051466,
+      "stats": {
+        "search": 0.3154248749924591,
+        "tries": 1,
+        "model": 2.618485500002862,
+        "first_word": 0.41869874999974854,
+        "tokens_in": 2654,
+        "tokens_out": 248,
+        "total": 2.94288933298958
+      }
+    },
+    {
+      "id": "q52",
+      "question": "kubectl apply vs kubectl create?",
+      "answer": "`kubectl apply` creates or updates resources and is the recommended way of managing Kubernetes applications on production. `kubectl create` creates resources from files or literal values. Use `kubectl apply` with `-f FILENAME` or `-k DIRECTORY`; use `kubectl create` with subcommands such as `deployment`, `service`, or `namespace`.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubectl/conventions.md",
+          "text": "### `kubectl apply`\n\n* You can use `kubectl apply` to create or update resources. For more information about using kubectl apply to update resources, see [Kubectl Book](https://kubectl.docs.kubernetes.io)."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubectl/quick-reference.md",
+          "text": "## Kubectl apply\n\n`apply` manages applications through files defining Kubernetes resources. It creates and updates resources in a cluster through running `kubectl apply`. This is the recommended way of managing Kubernetes applications on production. See [Kubectl Book](https://kubectl.docs.kubernetes.io)."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubectl/generated/kubectl_apply/_index.md",
+          "text": "Apply a configuration to a resource by file name or stdin. The resource name must be specified. This resource will be created if it doesn't exist yet. To use 'apply', always create the resource initially with either 'apply' or 'create --save-config'.\n\n JSON and YAML formats are accepted.\n\n Alpha Disclaimer: the --prune functionality is not yet complete. Do not use unless you are aware of what the current state is. See https://issues.k8s.io/34274.\n\n```\nkubectl apply (-f FILENAME | -k DIRECTORY)"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubectl/generated/kubectl_create/_index.md",
+          "text": "* [kubectl](../kubectl/)\t - kubectl controls the Kubernetes cluster manager\n* [kubectl create clusterrole](kubectl_create_clusterrole/)\t - Create a cluster role\n* [kubectl create clusterrolebinding](kubectl_create_clusterrolebinding/)\t - Create a cluster role binding for a particular cluster role\n* [kubectl create configmap](kubectl_create_configmap/)\t - Create a config map from a local file, directory or literal value\n* [kubectl create cronjob](kubectl_create_cronjob/)\t - Create a cron job with the specified name\n* [kubectl create deployment](kubectl_create_deployment/)\t - Create a deployment with the specified name\n* [kubectl create ingress](kubectl_create_ingress/)\t - Create an ingress with the specified name\n* [kubectl create job](kubectl_create_job/)\t - Create a job with the specified name\n* [kubectl create namespace](kubectl_create_namespace/)\t - Create a namespace with the specified name\n* [kubectl create poddisruptionbudget](kubectl_create_poddisruptionbudget/)\t - Create a pod disruption budget with the specified name\n* [kubectl create priorityclass](kubectl_create_priorityclass/)\t - Create a priority class with the specified name\n* [kubectl create quota](kubectl_create_quota/)\t - Create a quota with the specified name\n* [kubectl create role](kubectl_create_role/)\t - Create a role with single rule\n* [kubectl create rolebinding](kubectl_create_rolebinding/)\t - Create a role binding for a particular role or cluster role\n* [kubectl create secret](kubectl_create_secret/)\t - Create a secret using a specified subcommand\n* [kubectl create service](kubectl_create_service/)\t - Create a service using a specified subcommand\n* [kubectl create serviceaccount](kubectl_create_serviceaccount/)\t - Create a service account with the specified name\n* [kubectl create token](kubectl_create_token/)\t - Request a service account token"
+        }
+      ],
+      "seconds": 2.445446500001708,
+      "cost": 0.0008357,
+      "stats": {
+        "search": 0.3602899580000667,
+        "tries": 1,
+        "model": 2.077888250001706,
+        "first_word": 0.5090957079955842,
+        "tokens_in": 4976,
+        "tokens_out": 190,
+        "total": 2.445446500001708
+      }
+    },
+    {
+      "id": "q53",
+      "question": "Ingress vs Load Balancer",
+      "answer": "IngressLoadBalancerIngress for Ingress has fields hostname, ip, and ports. LoadBalancerIngress for Service has fields hostname, ip, ipMode, and ports. ipMode is only present in the Service type and specifies how the load-balancer IP behaves, with values \"VIP\" or \"Proxy\".",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubernetes-api/networking/ingress-v1.md",
+          "text": "<td><code>hostname</code><br/><em>string</em></td>\n      <td>hostname is set for load-balancer ingress points that are DNS based.</td>\n    </tr>\n    <tr>\n      <td><code>ip</code><br/><em>string</em></td>\n      <td>ip is set for load-balancer ingress points that are IP based.</td>\n    </tr>\n    <tr>\n      <td><code>ports</code><br/><em><a href=\"{{< ref \"#IngressPortStatus\" >}}\">IngressPortStatus array</a></em></td>\n      <td>ports provides information about the ports exposed by this LoadBalancer.</td>\n    </tr>"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubernetes-api/core/service-v1.md",
+          "text": "<td><code>hostname</code><br/><em>string</em></td>\n      <td>hostname is set for load-balancer ingress points that are DNS based (typically AWS load-balancers)</td>\n    </tr>\n    <tr>\n      <td><code>ip</code><br/><em>string</em></td>\n      <td>ip is set for load-balancer ingress points that are IP based (typically GCE or OpenStack load-balancers)</td>\n    </tr>\n    <tr>\n      <td><code>ipMode</code><br/><em>string</em></td>\n      <td>ipMode specifies how the load-balancer IP behaves, and may only be specified when the ip field is specified. Setting this to \"VIP\" indicates that traffic is delivered to the node with the destination set to the load-balancer's IP and port. Setting this to \"Proxy\" indicates that traffic is delivered to the node or pod with the destination set to the node's IP and node port or the pod's IP and port. Service implementations may use this information to adjust traffic routing.</td>\n    </tr>\n    <tr>\n      <td><code>ports</code><br/><em><a href=\"{{< ref \"#PortStatus\" >}}\">PortStatus array</a></em></td>\n      <td>ports is a list of records of service ports If used, every port defined in the service should have an entry in it</td>\n    </tr>"
+        }
+      ],
+      "seconds": 2.66208920799545,
+      "cost": 0.00062989,
+      "stats": {
+        "search": 0.3862782499927562,
+        "tries": 1,
+        "model": 2.267069417008315,
+        "first_word": 0.5959371250064578,
+        "tokens_in": 3770,
+        "tokens_out": 137,
+        "total": 2.66208920799545
+      }
+    },
+    {
+      "id": "q54",
+      "question": "What is the difference between a pod and a deployment?",
+      "answer": "A Pod is the smallest deployable unit in Kubernetes and represents a set of running containers. A Deployment manages the creation and scaling of Pods and checks on the health of your Pod, restarting the Pod's Container if it terminates.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/pods/_index.md",
+          "text": "_Pods_ are the smallest deployable units of computing that you can create and manage in Kubernetes."
+        },
+        {
+          "version": "1.35",
+          "file": "content/en/docs/tutorials/hello-minikube.md",
+          "text": "[*Deployment*](/docs/concepts/workloads/controllers/deployment/) checks on the health of your\nPod and restarts the Pod's Container if it terminates. Deployments are the\nrecommended way to manage the creation and scaling of Pods."
+        }
+      ],
+      "seconds": 1.991661624997505,
+      "cost": 0.00074339,
+      "stats": {
+        "search": 0.49637399999483023,
+        "tries": 1,
+        "model": 1.4900067080016015,
+        "first_word": 0.512449125002604,
+        "tokens_in": 4605,
+        "tokens_out": 112,
+        "total": 1.991661624997505
+      }
+    },
+    {
+      "id": "q55",
+      "question": "Command to delete all pods in all kubernetes namespaces",
+      "answer": "kubectl delete pods --all -A",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubectl/generated/kubectl_delete/_index.md",
+          "text": "<td colspan=\"2\">--all</td>\n</tr>\n<tr>\n<td></td><td style=\"line-height: 130%; word-wrap: break-word;\"><p>Delete all resources, in the namespace of the specified resource types.</p></td>\n</tr>"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubectl/generated/kubectl_delete/_index.md",
+          "text": "<td colspan=\"2\">-A, --all-namespaces</td>\n</tr>\n<tr>\n<td></td><td style=\"line-height: 130%; word-wrap: break-word;\"><p>If present, list the requested object(s) across all namespaces. Namespace in current context is ignored even if specified with --namespace.</p></td>\n</tr>"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubectl/generated/kubectl_delete/_index.md",
+          "text": "# Delete all pods\n  kubectl delete pods --all"
+        }
+      ],
+      "seconds": 1.7211197080032434,
+      "cost": 0.00073872,
+      "stats": {
+        "search": 0.44795462499314453,
+        "tries": 1,
+        "model": 1.2631478749972302,
+        "first_word": 0.5398059580038534,
+        "tokens_in": 4624,
+        "tokens_out": 96,
+        "total": 1.7211197080032434
+      }
+    },
+    {
+      "id": "q56",
+      "question": "Namespace \"stuck\" as Terminating. How do I remove it?",
+      "answer": "Delete the namespace with `kubectl delete namespaces <insert-some-namespace-name>`. The deletion is asynchronous, so the namespace will appear in the `Terminating` state for a time. A namespace in `Terminating` cannot be used for new objects.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/administer-cluster/namespaces.md",
+          "text": "Delete a namespace with\n\n```shell\nkubectl delete namespaces <insert-some-namespace-name>\n```"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/administer-cluster/namespaces.md",
+          "text": "This delete is asynchronous, so for a time you will see the namespace in the `Terminating` state."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/administer-cluster/namespaces.md",
+          "text": "* `Active` the namespace is in use\n* `Terminating` the namespace is being deleted, and cannot be used for new objects"
+        }
+      ],
+      "seconds": 1.9593680839898298,
+      "cost": 0.00043764,
+      "stats": {
+        "search": 0.35509820899460465,
+        "tries": 1,
+        "model": 1.59923966700444,
+        "first_word": 0.4197512920072768,
+        "tokens_in": 2457,
+        "tokens_out": 147,
+        "total": 1.9593680839898298
+      }
+    },
+    {
+      "id": "q57",
+      "question": "How do I get logs from all pods of a Kubernetes replication controller?",
+      "answer": "Use kubectl logs with a label selector and --all-containers=true to get logs from all containers in all pods matching the selector: kubectl logs -l app=nginx --all-containers=true. The selector must match the ReplicationController's selector.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubectl/generated/kubectl_logs/_index.md",
+          "text": "# Return snapshot logs from all containers in pods defined by label app=nginx\n  kubectl logs -l app=nginx --all-containers=true"
+        }
+      ],
+      "seconds": 5.171482499994454,
+      "cost": 0.00086867,
+      "stats": {
+        "search": 0.34249666599498596,
+        "tries": 1,
+        "model": 4.819581666000886,
+        "first_word": 3.119171208003536,
+        "tokens_in": 5506,
+        "tokens_out": 91,
+        "total": 5.171482499994454
+      }
+    },
+    {
+      "id": "q58",
+      "question": "How to switch namespace in kubernetes",
+      "answer": "To switch namespace for a current request, use the `--namespace` flag with kubectl, for example `kubectl get pods --namespace=<insert-namespace-name-here>`. To permanently save the namespace for all subsequent kubectl commands in the current context, run `kubectl config set-context --current --namespace=<insert-namespace-name-here>`. Alternatively, switch to a context that already has the desired namespace set, such as `kubectl config use-context dev`.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/overview/working-with-objects/namespaces.md",
+          "text": "To set the namespace for a current request, use the `--namespace` flag.\n\nFor example:\n\n```shell\nkubectl run nginx --image=nginx --namespace=<insert-namespace-name-here>\nkubectl get pods --namespace=<insert-namespace-name-here>"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/overview/working-with-objects/namespaces.md",
+          "text": "You can permanently save the namespace for all subsequent kubectl commands in that\ncontext.\n\n```shell\nkubectl config set-context --current --namespace=<insert-namespace-name-here>\n# Validate it\nkubectl config view --minify | grep namespace:"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tutorials/cluster-management/namespaces-walkthrough.md",
+          "text": "Let's switch to operate in the `development` namespace.\n\n```shell\nkubectl config use-context dev\n```\n\nYou can verify your current context by doing the following:\n\n```shell\nkubectl config current-context\n```\n```\ndev\n```"
+        }
+      ],
+      "seconds": 3.5298557079950115,
+      "cost": 0.00071579,
+      "stats": {
+        "search": 1.3945767499972135,
+        "tries": 1,
+        "model": 2.1289919159899,
+        "first_word": 0.5670322499936447,
+        "tokens_in": 4186,
+        "tokens_out": 187,
+        "total": 3.5298557079950115
+      }
+    },
+    {
+      "id": "q59",
+      "question": "Difference between targetPort and port in Kubernetes Service definition",
+      "answer": "`port` is the port exposed by the Service. `targetPort` is the number or name of the port to access on the pods targeted by the service. If `targetPort` is not specified, the value of `port` is used (an identity map). `targetPort` is ignored for services with clusterIP=None, and should be omitted or set equal to `port`.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubernetes-api/core/service-v1.md",
+          "text": "<td><code>port</code>&nbsp;<strong>*</strong><br/><em>integer</em></td>\n      <td>port is the port that will be exposed by this service.</td>"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubernetes-api/core/service-v1.md",
+          "text": "<td><code>targetPort</code><br/><em></em></td>\n      <td>targetPort is the number or name of the port to access on the pods targeted by the service. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. If this is a string, it will be looked up as a named port in the target Pod's container ports. If this is not specified, the value of the 'port' field is used (an identity map). This field is ignored for services with clusterIP=None, and should be omitted or set equal to the 'port' field. More info: https://kubernetes.io/docs/concepts/services-networking/service/#defining-a-service</td>\n    </tr>"
+        }
+      ],
+      "seconds": 2.1689866660017287,
+      "cost": 0.0007776699999999999,
+      "stats": {
+        "search": 0.36247583299700636,
+        "tries": 1,
+        "model": 1.8005372500047088,
+        "first_word": 0.5931235839962028,
+        "tokens_in": 4727,
+        "tokens_out": 146,
+        "total": 2.1689866660017287
+      }
+    },
+    {
+      "id": "q60",
+      "question": "Kubernetes service external ip pending",
+      "answer": "For a Service of type LoadBalancer, run `kubectl get service frontend --watch` to watch the external IP. Initially the `EXTERNAL-IP` column shows `<pending>`, and it updates to the provisioned IP once available. The docs do not state how long it remains pending or what to do if it stays pending.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/access-application-cluster/connecting-frontend-backend.md",
+          "text": "```shell\nkubectl get service frontend --watch\n```"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/access-application-cluster/connecting-frontend-backend.md",
+          "text": "This displays the configuration for the `frontend` Service and watches for\nchanges. Initially, the external IP is listed as `<pending>`:\n\n```\nNAME       TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)  AGE\nfrontend   LoadBalancer   10.51.252.116   <pending>     80/TCP   10s\n```"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/access-application-cluster/connecting-frontend-backend.md",
+          "text": "As soon as an external IP is provisioned, however, the configuration updates\nto include the new IP under the `EXTERNAL-IP` heading:\n\n```\nNAME       TYPE           CLUSTER-IP      EXTERNAL-IP        PORT(S)  AGE\nfrontend   LoadBalancer   10.51.252.116   XXX.XXX.XXX.XXX    80/TCP   1m\n```"
+        }
+      ],
+      "seconds": 4.4114842919952935,
+      "cost": 0.00178938,
+      "stats": {
+        "search": 0.4182902920001652,
+        "tries": 2,
+        "model": 3.9832577490014955,
+        "first_word": 0.9810399989946745,
+        "tokens_in": 10914,
+        "tokens_out": 324,
+        "total": 4.4114842919952935
+      }
+    },
+    {
+      "id": "q61",
+      "question": "Kubernetes pod gets recreated when deleted",
+      "answer": "Kubernetes does not reschedule a deleted Pod to a different node; instead, a replacement Pod can be created with the same name but a different UID, and it may be scheduled to a different node. A StatefulSet recreates deleted Pods with the same name and links them to the same PersistentVolumeClaim.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/pods/pod-lifecycle.md",
+          "text": "A given Pod (as defined by a UID) is never \"rescheduled\" to a different node; instead,\nthat Pod can be replaced by a new, near-identical Pod. If you make a replacement Pod, it can\neven have same name (as in `.metadata.name`) that the old Pod had, but the replacement\nwould have a different `.metadata.uid` from the old Pod.\n\nKubernetes does not guarantee that a replacement for an existing Pod would be scheduled to\nthe same node as the old Pod that was being replaced."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/run-application/run-replicated-stateful-application.md",
+          "text": "The StatefulSet also recreates Pods if they're deleted, similar to what a\nReplicaSet does for stateless Pods.\n\n```shell\nkubectl delete pod mysql-2\n```\n\nThe StatefulSet controller notices that no `mysql-2` Pod exists anymore,\nand creates a new one with the same name and linked to the same\nPersistentVolumeClaim."
+        }
+      ],
+      "seconds": 3.8735512499988545,
+      "cost": 0.0006690499999999999,
+      "stats": {
+        "search": 1.295352916000411,
+        "tries": 1,
+        "model": 2.571901874995092,
+        "first_word": 1.5202727500000037,
+        "tokens_in": 4053,
+        "tokens_out": 130,
+        "total": 3.8735512499988545
+      }
+    },
+    {
+      "id": "q62",
+      "question": "Get YAML for deployed Kubernetes services?",
+      "answer": "Use `kubectl get services -A -o yaml` to get YAML for all services in all namespaces. For a single namespace, use `kubectl get services -o yaml`.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/using-api/api-concepts.md",
+          "text": "```shell\nkubectl get services -A -o yaml\n```"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubectl/quick-reference.md",
+          "text": "kubectl get services                          # List all services in the namespace"
+        }
+      ],
+      "seconds": 1.8891857499984326,
+      "cost": 0.00042964,
+      "stats": {
+        "search": 0.4336522499943385,
+        "tries": 1,
+        "model": 1.4496328749955865,
+        "first_word": 0.5468233339925064,
+        "tokens_in": 2529,
+        "tokens_out": 107,
+        "total": 1.8891857499984326
+      }
+    },
+    {
+      "id": "q63",
+      "question": "How to switch kubectl clusters between gcloud and minikube",
+      "answer": "I could not find an answer to this in the Kubernetes docs for 1.38, 1.37, 1.36, 1.35.",
+      "quotes": [],
+      "seconds": 1.271469250001246,
+      "cost": 0.0006384,
+      "stats": {
+        "search": 0.6037097919906955,
+        "tries": 1,
+        "model": 0.6630205419933191,
+        "first_word": 0.5419129999936558,
+        "tokens_in": 4209,
+        "tokens_out": 15,
+        "total": 1.271469250001246
+      }
+    },
+    {
+      "id": "q64",
+      "question": "kubectl logs - continuously",
+      "answer": "Use `kubectl logs -f` or `kubectl logs --follow` to stream logs continuously. The synopsis is `kubectl logs [-f] [-p] (POD | TYPE/NAME) [-c CONTAINER]`.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubectl/generated/kubectl_logs/_index.md",
+          "text": "## {{% heading \"synopsis\" %}}\n\n\nPrint the logs for a container in a pod or specified resource. If the pod has only one container, the container name is optional.\n\n```\nkubectl logs [-f] [-p] (POD | TYPE/NAME) [-c CONTAINER]\n```"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubectl/generated/kubectl_logs/_index.md",
+          "text": "<td colspan=\"2\">-f, --follow</td>\n</tr>\n<tr>\n<td></td><td style=\"line-height: 130%; word-wrap: break-word;\"><p>Specify if the logs should be streamed.</p></td>\n</tr>"
+        }
+      ],
+      "seconds": 3.18551949999528,
+      "cost": 0.0009150499999999999,
+      "stats": {
+        "search": 0.409176250002929,
+        "tries": 1,
+        "model": 2.768140707994462,
+        "first_word": 0.5320392079884186,
+        "tokens_in": 5740,
+        "tokens_out": 115,
+        "total": 3.18551949999528
+      }
+    },
+    {
+      "id": "q65",
+      "question": "Kubernetes API - Get Pods on Specific Nodes",
+      "answer": "Use kubectl get pods --field-selector=spec.nodeName=<node> to list pods on a specific node. To get all worker nodes, use kubectl get node --selector='!node-role.kubernetes.io/control-plane'.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubectl/quick-reference.md",
+          "text": "# Get all worker nodes (use a selector to exclude results that have a label\n# named 'node-role.kubernetes.io/control-plane')\nkubectl get node --selector='!node-role.kubernetes.io/control-plane'"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubectl/quick-reference.md",
+          "text": "# Get all running pods in the namespace\nkubectl get pods --field-selector=status.phase=Running"
+        }
+      ],
+      "seconds": 2.0076288749987725,
+      "cost": 0.00048607,
+      "stats": {
+        "search": 0.5289749170042342,
+        "tries": 1,
+        "model": 1.4708192499965662,
+        "first_word": 0.45617145899450406,
+        "tokens_in": 2877,
+        "tokens_out": 116,
+        "total": 2.0076288749987725
+      }
+    },
+    {
+      "id": "q66",
+      "question": "Kubernetes how to make Deployment to update image",
+      "answer": "Use `kubectl set image deployment/nginx-deployment nginx=nginx:1.16.1` to update the image. Alternatively, edit the Deployment and change `.spec.template.spec.containers[0].image` from `nginx:1.14.2` to `nginx:1.16.1`, or apply a new YAML manifest with the updated image. A rollout is triggered only if the Deployment's Pod template (`.spec.template`) is changed.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/controllers/deployment.md",
+          "text": "A Deployment's rollout is triggered if and only if the Deployment's Pod template (that is, `.spec.template`)\nis changed, for example if the labels or container images of the template are updated. Other updates, such as scaling the Deployment, do not trigger a rollout."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/controllers/deployment.md",
+          "text": "```shell\n   kubectl set image deployment.v1.apps/nginx-deployment nginx=nginx:1.16.1\n   ```\n\n   or use the following command:\n\n   ```shell\n   kubectl set image deployment/nginx-deployment nginx=nginx:1.16.1\n   ```"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/workloads/controllers/deployment.md",
+          "text": "Alternatively, you can `edit` the Deployment and change `.spec.template.spec.containers[0].image` from `nginx:1.14.2` to `nginx:1.16.1`:\n\n   ```shell\n   kubectl edit deployment/nginx-deployment\n   ```"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/run-application/run-stateless-application-deployment.md",
+          "text": "You can update the deployment by applying a new YAML file. This YAML file\nspecifies that the deployment should be updated to use nginx 1.16.1.\n\n{{% code_sample file=\"application/deployment-update.yaml\" %}}\n\n1. Apply the new YAML file:\n\n   ```shell\n   kubectl apply -f https://k8s.io/examples/application/deployment-update.yaml\n   ```"
+        }
+      ],
+      "seconds": 3.102154916996369,
+      "cost": 0.0006778400000000001,
+      "stats": {
+        "search": 0.317524375001085,
+        "tries": 1,
+        "model": 2.7773283749993425,
+        "first_word": 0.6776969579950674,
+        "tokens_in": 3839,
+        "tokens_out": 217,
+        "total": 3.102154916996369
+      }
+    },
+    {
+      "id": "q67",
+      "question": "Kubernetes: How do I delete clusters and contexts from kubectl config?",
+      "answer": "To delete a cluster, run `kubectl config delete-cluster NAME`. To delete a context, run `kubectl config delete-context NAME`.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubectl/generated/kubectl_config/kubectl_config_delete-cluster.md",
+          "text": "Delete the specified cluster from the kubeconfig.\n\n```\nkubectl config delete-cluster NAME\n```"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubectl/generated/kubectl_config/kubectl_config_delete-context.md",
+          "text": "Delete the specified context from the kubeconfig.\n\n```\nkubectl config delete-context NAME\n```"
+        }
+      ],
+      "seconds": 2.230684416004806,
+      "cost": 0.00064339,
+      "stats": {
+        "search": 0.49245908300508745,
+        "tries": 1,
+        "model": 1.7327966659941012,
+        "first_word": 0.6357762499974342,
+        "tokens_in": 4001,
+        "tokens_out": 92,
+        "total": 2.230684416004806
+      }
+    },
+    {
+      "id": "q68",
+      "question": "What is a headless service, what does it do/accomplish, and what are some legitimate use cases for it?",
+      "answer": "A headless Service is created by setting `.spec.clusterIP` to `None`; it does not allocate a cluster IP, kube-proxy does not handle it, and the platform does no load balancing or proxying. It reports endpoint IP addresses of individual pods via internal DNS records, letting a client connect directly to whichever Pod it prefers. Legitimate use cases include interfacing with other service discovery mechanisms without being tied to Kubernetes' implementation, and providing DNS entries for StatefulSet pods so they are accessible by `<pod-name>.<service-name>`.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/services-networking/service.md",
+          "text": "Sometimes you don't need load-balancing and a single Service IP.  In\nthis case, you can create what are termed _headless Services_, by explicitly\nspecifying `\"None\"` for the cluster IP address (`.spec.clusterIP`).\n\nYou can use a headless Service to interface with other service discovery mechanisms,\nwithout being tied to Kubernetes' implementation.\n\nFor headless Services, a cluster IP is not allocated, kube-proxy does not handle\nthese Services, and there is no load balancing or proxying done by the platform for them."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/services-networking/service.md",
+          "text": "A headless Service allows a client to connect to whichever Pod it prefers, directly. Services that are headless don't\nconfigure routes and packet forwarding using\n[virtual IP addresses and proxies](/docs/reference/networking/virtual-ips/); instead, headless Services report the\nendpoint IP addresses of the individual pods via internal DNS records, served through the cluster's\n[DNS service](/docs/concepts/services-networking/dns-pod-service/)."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/concepts/services-networking/service.md",
+          "text": "You can use a headless Service to interface with other service discovery mechanisms,\nwithout being tied to Kubernetes' implementation."
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/tasks/run-application/run-replicated-stateful-application.md",
+          "text": "The headless Service provides a home for the DNS entries that the StatefulSet\n{{< glossary_tooltip text=\"controllers\" term_id=\"controller\" >}} creates for each\nPod that's part of the set.\nBecause the headless Service is named `mysql`, the Pods are accessible by\nresolving `<pod-name>.mysql` from within any other Pod in the same Kubernetes\ncluster and namespace."
+        }
+      ],
+      "seconds": 3.083413375003147,
+      "cost": 0.0005471499999999999,
+      "stats": {
+        "search": 0.42195708300278056,
+        "tries": 1,
+        "model": 2.653563165993546,
+        "first_word": 0.5065193750051549,
+        "tokens_in": 2927,
+        "tokens_out": 230,
+        "total": 3.083413375003147
+      }
+    },
+    {
+      "id": "q69",
+      "question": "Checking Kubernetes pod CPU and memory utilization",
+      "answer": "Use `kubectl top pod [NAME | -l label]` to display resource (CPU/memory) usage of pods. Due to the metrics pipeline delay, they may be unavailable for a few minutes since pod creation.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubectl/generated/kubectl_top/kubectl_top_pod.md",
+          "text": "Display resource (CPU/memory) usage of pods.\n\n The 'top pod' command allows you to see the resource consumption of pods.\n\n Due to the metrics pipeline delay, they may be unavailable for a few minutes since pod creation.\n\n```\nkubectl top pod [NAME | -l label]\n```"
+        }
+      ],
+      "seconds": 4.054141750006238,
+      "cost": 0.0008515599999999999,
+      "stats": {
+        "search": 0.3632177919935202,
+        "tries": 1,
+        "model": 3.6825771250005346,
+        "first_word": 2.9715646670083515,
+        "tokens_in": 5417,
+        "tokens_out": 83,
+        "total": 4.054141750006238
+      }
+    },
+    {
+      "id": "q70",
+      "question": "How to delete all resources from Kubernetes one time?",
+      "answer": "Use `kubectl delete --all` to delete all resources in the namespace of the specified resource types. To list objects across all namespaces, add `-A` or `--all-namespaces`.",
+      "quotes": [
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubectl/generated/kubectl_delete/_index.md",
+          "text": "<td colspan=\"2\">--all</td>\n</tr>\n<tr>\n<td></td><td style=\"line-height: 130%; word-wrap: break-word;\"><p>Delete all resources, in the namespace of the specified resource types.</p></td>\n</tr>"
+        },
+        {
+          "version": "1.38",
+          "file": "content/en/docs/reference/kubectl/generated/kubectl_delete/_index.md",
+          "text": "<td colspan=\"2\">-A, --all-namespaces</td>\n</tr>\n<tr>\n<td></td><td style=\"line-height: 130%; word-wrap: break-word;\"><p>If present, list the requested object(s) across all namespaces. Namespace in current context is ignored even if specified with --namespace.</p></td>\n</tr>"
+        }
+      ],
+      "seconds": 3.150074916993617,
+      "cost": 0.0007220799999999999,
+      "stats": {
+        "search": 1.1376380830042763,
+        "tries": 1,
+        "model": 2.006181167002069,
+        "first_word": 0.8785894169996027,
+        "tokens_in": 4488,
+        "tokens_out": 104,
+        "total": 3.150074916993617
+      }
+    }
+  ]
+}
