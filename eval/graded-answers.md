@@ -1,6 +1,6 @@
 # 20 graded answers
 
-Part 2 answers, picked at random from the 70. Claude graded them against the docs, and I changed q32, q39 and q70 after reading them. 18 are right and 2 are partly right. Only the 18 count as right. The full answers and quotes are in `eval/runs/part2-final-1.json`.
+Part 2 answers, picked at random from the 70. I graded them myself. Claude wrote a first draft of the grades, then I read all 20 answers and changed q32, q39 and q70. 18 are right and 2 are partly right. Only the 18 count as right. The full answers and quotes are in `eval/runs/part2-final-1.json`.
 
 | Id | Question | Grade | Why |
 |---|---|---|---|
