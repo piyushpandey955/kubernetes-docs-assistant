@@ -10,6 +10,20 @@
 
 I spent $0. I used free services and plans I already had. The monthly cost is an estimate and includes 50 dollars for the search.
 
+## Part 1 with the same model (31 December to 2 January)
+
+After the first version I was asked how I would reach the cost and speed targets without changing the model. So the model (Sonnet 5.6) and the Part 1 prompt stay fixed, and I change only what is around them.
+
+| | Part 1 | Now | Target |
+|---|---|---|---|
+| Cost per question (USD) | 0.0170 | 0.0060, 65% less (55% with a paid reranker, see below) | 0.0034 |
+| p95 | 10.1 s | 5.2 s (5.2 to 5.8 s in four close runs) | 5.05 s |
+| Right of 70 | 59 to 62 | 59 to 61 | not worse |
+
+Both targets are still missed. The setup now: low effort, only the best paragraphs of the 8 passages, cleaned text, and the rules read from the cache. It is not in the code of this repo yet.
+
+Part of the time saved is not from these changes: the search took 1.3 s in the Part 1 run and about 0.4 s in the new ones. With the same search time, Part 1 would have a p95 of 9.2 s.
+
 ## How to read the runs
 
 - **Questions:** there are 70, and 20 of them are real questions from Stack Overflow. I used 42 to improve things. For the other 28, I looked only at the totals until row 42 was done.
@@ -18,6 +32,7 @@ I spent $0. I used free services and plans I already had. The monthly cost is an
 - **Cost** is for one question, at the public price of the model.
 - **p95:** a * means there were too few questions, so it is the slowest one.
 - **Times:** Claude and GPT ran through their own apps, and the time the app needs to start is left out. Rows 18, 24 to 27 and 46 ran 3 questions at once, so they can be a little slow.
+- **Rows 53 to 60:** the cost includes the reranker on one small GPU server, 0.0004 dollars a question. That price is an estimate, and I have not measured the reranker on such a server. With Pinecone's paid reranker it is 0.0016 dollars more, so row 59 would be 0.0076 (55% less). In row 59 the cached rules cost 0.10 dollars per million tokens in place of 2.
 
 ## Runs
 
@@ -71,6 +86,18 @@ I spent $0. I used free services and plans I already had. The monthly cost is an
 | 46 | 30 Dec | Full | Sonnet 5.6 with the Part 2 prompt, to see how much the prompt matters | 70 | $0.0193 | 7.13 s | 11.1 s | 60 of 70 (visible 38, hidden 22). The same judges gave row 36 62 and row 41 60 | **Keep the Part 1 prompt for Sonnet.** The Part 2 prompt does not make it better, so Inkling does not keep up only because of its prompt |
 | 47 | 30 Dec | Search only | 20 exact flags, setting names and error messages from the docs, picked at random. With and without keyword search, 8 passages | 20 new ones | not priced | - | - | Found 18 of 20. Joined with keyword search: also 18 when asked as a question, and 20 with only the exact term | **Keep the search as it is.** It handles most exact terms. Keyword search helps a little here but lost five normal questions in row 14, so next I would use it only for exact terms |
 | 48 | 30 Dec | Search only | Reranker BGE v2 m3 again, on the 20 exact terms from row 47 and on 4 hidden questions that the search missed. Best 50 passages, 8 kept | 24 | 0.002 dollars for the reranker | adds 1.05 s | adds 1.79 s* | Exact terms: 19 of 20, against 18 without it. Fixed 1 of the 4 missed questions. Broke none | **Still not used.** It helps a little, but Part 2 would cost about 0.0044 dollars a question, over the limit of 0.0034 dollars |
+| 49 | 31 Dec | Full | Sonnet 5.6 with medium effort, Part 1 prompt | 70 | $0.0133 | 3.54 s | 5.53 s | 63 of 70 (visible 39, hidden 24) | **Less effort works.** About half the written tokens, no loss. Try low |
+| 50 | 31 Dec | Full | Same, with a shorter prompt: the rules that say similar things are merged | 70 | $0.0135 | 3.81 s | 6.10 s | 61 of 70 (visible 39, hidden 22) | **Dropped.** It reads 123 tokens less but writes 40 more. All later runs use the Part 1 prompt |
+| 51 | 31 Dec | Full | Medium effort with 5 passages in place of 8 | 70 | $0.0103 | 3.77 s | 5.96 s | 58 of 70 (visible 35, hidden 23) | **Dropped.** Lost 5 answers. Many answers quote something from passages 6 to 8 |
+| 52 | 31 Dec | Full | Low effort, 8 passages | 70 | $0.0126 | 3.08 s | 5.49 s | 62 of 70 (visible 39, hidden 23). 60 in a second run | **Use low effort.** The second run had a p95 of 4.83 s, but its prompts were still in the cache, so I don't count that time |
+| 53 | 31 Dec | Full | Split the 8 passages into paragraphs, score each with the reranker BGE v2 m3, and send only the best ones, up to 4,750 characters | 70 | $0.0086 | 3.60 s | 5.52 s | 61 of 70 (visible 38, hidden 23) | **Use it, the biggest step.** Answers quote only 6 to 7% of the text I sent before |
+| 54 | 31 Dec | Full | Score joined with the search order, up to 3,900 characters | 70 | $0.0080 | 3.67 s | 5.95 s | 58 of 70 (visible 37, hidden 21) | **Dropped.** A little cheaper, but lost 3 answers |
+| 55 | 31 Dec | Full | Row 53, with link addresses and website codes taken out of the text | 70 | $0.0084 | - | - | 59 of 70 (visible 36, hidden 23). 60 when judged again | Run it again. My Mac went to sleep during the run, so the times are not usable |
+| 56 | 1 Jan | Full | Same as row 55, second time | 70 | $0.0083 | 3.75 s | 5.31 s | 62 of 70 (visible 39, hidden 23) | **Use it.** Half the cost of Part 1, with answers as good |
+| 57 | 2 Jan | Full | Row 56, and leave out paragraphs with a score under 0.1. The best 3 always stay | 70 | $0.0071 | 3.52 s | 5.20 s | 60 of 70 (visible 38, hidden 22). 59 when judged again | **Use it.** One question is really lost, because the paragraph it needs has a low score |
+| 58 | 2 Jan | Full | The reranker also reads the section headings, and the limit is 0.3 | 70 | $0.0068 | 3.34 s | 5.36 s | 57 of 70 (visible 36, hidden 21) | **Dropped.** Two answers were lost because of the higher limit. A check on saved data had said it was safe, so from now on only full runs decide |
+| 59 | 2 Jan | Full | Row 57, and the rules in the prompt are read from the cache | 70 | $0.0060 | 3.16 s | 5.12 s | 60 of 70 (visible 36, hidden 24). 61 when judged again | **The best setup with Sonnet so far, 65% less.** For the time use row 57, because here whole prompts were still in the cache |
+| 60 | 2 Jan | Full | Shorter way to point to a quote: "P1:12-13" | 70 | $0.0059 | 3.32 s | 5.78 s | 62 of 70 (visible 38, hidden 24) | **Dropped.** I expected a p95 under 5.05 s. But it gave more quotes (2.6 an answer, before 2.1), so nothing got faster |
 
 ## Runs that failed or changed nothing
 
@@ -93,3 +120,4 @@ I spent $0. I used free services and plans I already had. The monthly cost is an
 | 30 Dec | gpt-oss-120b on Groq, Part 2 prompt | 9 of 42 | $0.0016 | 2.77 s* | Not judged | **Stopped**, the free limit was too small |
 | 30 Dec | 12 passages, or fewer API reference pages, without extra searches | 39 | not priced | - | Found 34 of 39 | No gain |
 | 30 Dec | gpt-oss-120b on Cerebras, high thinking | 9 of 70 | $0.0022 | 2.66 s* | Not judged | **Stopped**, because Inkling was already better |
+| 31 Dec | Search only: the small reranker MiniLM on my Mac, in place of BGE | 39 | not priced | 0.63 s* | Keeps the needed text for 32 of 39, BGE 34 | Worse than BGE on its own |
