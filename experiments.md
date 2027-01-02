@@ -20,7 +20,7 @@ After the first version I was asked how I would reach the cost and speed targets
 | p95 | 10.1 s | 5.2 s (5.2 to 5.8 s in four close runs) | 5.05 s |
 | Right of 70 | 59 to 62 | 59 to 61 | not worse |
 
-Both targets are still missed. The setup now: low effort, only the best paragraphs of the 8 passages, cleaned text, and the rules read from the cache. It is not in the code of this repo yet.
+Both targets are still missed. The setup now: low effort, only the best paragraphs of the 8 passages, cleaned text, and the rules read from the cache. Run it with `./ask --part1-cheap`.
 
 Part of the time saved is not from these changes: the search took 1.3 s in the Part 1 run and about 0.4 s in the new ones. With the same search time, Part 1 would have a p95 of 9.2 s.
 

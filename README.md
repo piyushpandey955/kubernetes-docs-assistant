@@ -23,6 +23,7 @@ NVIDIA_API_KEY=...
 |---|---|---|
 | `./ask` | Part 2: Inkling 2 Small | Pinecone, Cerebras |
 | `./ask --part1` | Part 1: Sonnet 5.6 | Pinecone, and [Claude Code](https://claude.com/claude-code) signed in |
+| `./ask --part1-cheap` | Part 1 for less money: the same model and prompt, but it thinks less and reads less | The same as `--part1` |
 | `./ask --backup` | Backup: Nemotron 3.5 Super | Pinecone, NVIDIA |
 
 To see the answer time, add `--stats` and look at `total`. It is usually about 2.4 to 3.6 seconds, a bit more than in the table below, because each command opens a new connection to Pinecone. In my tests the connection stayed open, as it would in a live chat. The command itself takes a few seconds longer, because the program has to start first.
@@ -33,6 +34,8 @@ Where to get the keys:
 - **NVIDIA:** free. Make a key at [build.nvidia.com](https://build.nvidia.com).
 - **Cerebras:** new accounts get free trial credit. Make a key at [cloud.cerebras.ai](https://cloud.cerebras.ai). The free trial allows about 5 questions a minute and 190 a day. Cerebras offers Inkling 2 Small only until 13 January 2027.
 
+`--part1-cheap` also uses a reranker on Pinecone, one call for each question. The free plan allows 500 calls a month. If the reranker doesn't answer, the model gets all the text, so you still get an answer, but it costs more.
+
 If you have no Cerebras key, or the limit is reached, use `--backup`. It needs only the Pinecone and NVIDIA keys.
 
 ## How it works
@@ -42,12 +45,17 @@ If you have no Cerebras key, or the limit is reached, use `--backup`. It needs o
 3. The model writes the answer and says which lines prove it.
 4. The code copies those lines from the docs, so the model can't change a quote.
 
+With `--part1-cheap` there is one more step after the search: the 8 passages are split into paragraphs, a reranker scores each one against the question, and the model gets only the best ones, without link addresses and website codes.
+
 ## Results
 
 | | Right of 70 | p95 | Cost per question (USD) |
 |---|---|---|---|
 | Part 1 | 59 to 62 | 10.1 to 10.3 s | 0.0169 |
+| Part 1 cheap | 59 to 61 | 5.2 s | 0.0060 |
 | Part 2 | 59 to 61 | 2.5 s | 0.0024 |
+
+The cost of Part 1 cheap includes an estimate for running the reranker on a small GPU server. How I got there is in [experiments.md](experiments.md), rows 49 to 60.
 
 - [write-up.pdf](write-up.pdf): what I built, what I changed and why, in two pages
 - [experiments.md](experiments.md): every run

@@ -31,7 +31,9 @@ def load_questions(everything=False):
 
 def cost_of(stats, part):
     """Return the price of one answer in dollars. The search is not included."""
-    return (stats["tokens_in"] * part.price_in + stats["tokens_out"] * part.price_out) / 1_000_000
+    cached = stats.get("tokens_cached", 0) if part.price_cached is not None else 0
+    tokens = (stats["tokens_in"] - cached) * part.price_in + stats["tokens_out"] * part.price_out
+    return (tokens + cached * (part.price_cached or 0)) / 1_000_000 + part.price_reranker
 
 
 def ask_one(index, part, question):

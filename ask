@@ -1,6 +1,7 @@
 #!/bin/sh
 # Ask the docs a question: ./ask "How big can a ConfigMap be?"
 # This uses Part 2. Add --part1 to use Part 1, which needs Claude Code.
+# Add --part1-cheap to use the same model for about a third of the cost.
 # Add --backup to use the backup model of Part 2.
 # Add --stats to also see the time and the tokens it took.
 cd "$(dirname "$0")" || exit 1

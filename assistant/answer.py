@@ -5,36 +5,23 @@ prove the answer. Our code then copies those lines from the docs.
 
 Run: ./ask "How big can a ConfigMap be?"
      ./ask --part1 "How big can a ConfigMap be?"
+     ./ask --part1-cheap "How big can a ConfigMap be?"
 """
 
 import json
 import sys
 import time
 
+from httpx import HTTPError
+from pinecone.errors import PineconeError
+
 from assistant.models import PARTS, ModelError
-from assistant.passages import VERSIONS, read
+from assistant.paragraphs import write_short_prompt
+from assistant.passages import VERSIONS, newest_place, numbered_lines
 from assistant.search import only_other_versions, open_index, search, versions_to_search
 
 PASSAGES = 8  # chosen with the search test, see runs 11 and 12 in experiments.md
 TRIES = 2  # ask once more if the reply can't be used or the service fails
-
-
-def newest_place(passage):
-    """Return the version, file, start and end of a passage, in its newest version."""
-    places = [place.split("|") for place in passage["places"]]
-    version, file, start, end = min(places, key=lambda place: VERSIONS.index(place[0]))
-    return version, file, int(start), int(end)
-
-
-def numbered_lines(passage):
-    """Return the lines of a passage from the docs file, each with its line number there.
-
-    For example {36: "A ConfigMap is not designed to ...", 37: "ConfigMap cannot exceed ..."}.
-    """
-    version, file, start, end = newest_place(passage)
-    text = read(version, file)
-    first = text.count("\n", 0, start) + 1  # line breaks before the passage, plus one
-    return dict(enumerate(text[start:end].rstrip().split("\n"), first))
 
 
 def write_prompt(question, passages):
@@ -46,6 +33,16 @@ def write_prompt(question, passages):
         lines = "\n".join(f"{n}: {line}" for n, line in numbered_lines(passage).items())
         parts.append(f"[P{number}] versions {versions} | page: {passage['title']}\n{lines}")
     return "\n\n".join(parts) + f"\n\nQuestion: {question}"
+
+
+def choose_prompt(part, question, passages):
+    """Write the prompt for this part. Return it, and True if it has only the best paragraphs."""
+    if part.best_paragraphs:
+        try:
+            return write_short_prompt(question, passages), True
+        except (PineconeError, HTTPError):
+            pass  # the reranker is down, too slow or over its limit: send all the text, as in Part 1
+    return write_prompt(question, passages), False
 
 
 def copy_quote(pointer, passages):
@@ -95,9 +92,13 @@ def answer_question(index, part, question):
 
     versions = versions_to_search(question)
     passages = search(index, question, PASSAGES, versions)
+    prompt, is_short = choose_prompt(part, question, passages)
+    # The time to choose the paragraphs counts as search time.
     stats = {"search": time.perf_counter() - started, "tries": 0}
+    if part.best_paragraphs:
+        stats["short_prompt"] = is_short
 
-    messages = [("system", part.rules), ("human", write_prompt(question, passages))]
+    messages = [("system", part.rules), ("human", prompt)]
     for _ in range(TRIES):
         stats["tries"] += 1
         try:
@@ -122,8 +123,9 @@ def answer_question(index, part, question):
 
 def main():
     """Answer the question from the command line and print the JSON."""
-    words = [word for word in sys.argv[1:] if word not in ("--part1", "--backup", "--stats")]
-    part = PARTS["1" if "--part1" in sys.argv else "backup" if "--backup" in sys.argv else "2"]
+    flags = {"--part1": "1", "--part1-cheap": "1-cheap", "--backup": "backup"}
+    words = [word for word in sys.argv[1:] if word not in (*flags, "--stats")]
+    part = PARTS[next((name for flag, name in flags.items() if flag in sys.argv), "2")]
     question = " ".join(words).strip()
     if not question:
         sys.exit('Write a question, like this: ./ask "How big can a ConfigMap be?"')

@@ -1,6 +1,7 @@
 """The models that write the answers, with their prompts and prices.
 
 Part 1 is Sonnet 5.6. We call it through Claude Code, so you need to be signed in there.
+Part 1 cheap is the same model with the same prompt, but it thinks less and reads less.
 Part 2 is Inkling 2 Small, an open-weights model on Cerebras. It is still a preview there, so
 we keep a backup: Nemotron 3.5 Super, also open-weights, on NVIDIA's free service.
 """
@@ -22,6 +23,7 @@ from assistant.search import read_key
 
 SONNET = "claude-sonnet-5-6"
 SONNET_TIMEOUT = 120  # seconds, it thinks before it answers
+RULES_TOKENS = 562  # the length of the Part 1 prompt without the passages and the question
 CLAUDE_CODE_TOKENS = 940  # Claude Code adds about this much text of its own, measured without ours
 
 TIMEOUT = 20  # seconds to wait when Inkling or Super sends nothing
@@ -84,12 +86,12 @@ PART2_RULES = make_rules(
 )
 
 
-def ask_sonnet(messages):
+def ask_sonnet(messages, effort="high"):
     """Ask Sonnet through Claude Code. Return the reply, the tokens used and the time."""
     (_, rules), (_, text), *second_try = messages
     for role, part in second_try:
         text += ("\n\nYour last reply was:\n" if role == "ai" else "\n\n") + part
-    command = ["claude", "-p", "--model", SONNET, "--effort", "high", "--system-prompt", rules]
+    command = ["claude", "-p", "--model", SONNET, "--effort", effort, "--system-prompt", rules]
     # No tools, no settings and no memory: it only sees our prompt.
     command += ["--tools", "", "--setting-sources", "", "--strict-mcp-config"]
     command += ["--no-session-persistence", "--output-format", "json"]
@@ -128,6 +130,9 @@ def ask_sonnet(messages):
         + used["cache_creation_input_tokens"]
         + used["cache_read_input_tokens"]
         - CLAUDE_CODE_TOKENS,
+        # Claude Code keeps the prompt for an hour, so the rules are read from the cache. In a test
+        # run it may also keep the question. A live system would not, so we count only the rules.
+        "tokens_cached": min(used["cache_read_input_tokens"], RULES_TOKENS),
         "tokens_out": used["output_tokens"],
     }
 
@@ -203,6 +208,9 @@ class Part:
     price_in: float  # dollars for 1 million tokens
     price_out: float
     pause: int = 2  # seconds between two questions in a test run, to stay inside the free limits
+    best_paragraphs: bool = False  # send only the best paragraphs, and not the whole passages
+    price_cached: float | None = None  # for the rules, None if we don't count the cache
+    price_reranker: float = 0  # dollars for one question
 
 
 # We used a plan we already had and free credit. These are the public prices, to show what a live
@@ -210,6 +218,16 @@ class Part:
 # (December 2026).
 PARTS = {
     "1": Part(f"{SONNET}, high effort", PART1_RULES, ask_sonnet, 2.00, 10.00),
+    "1-cheap": Part(
+        f"{SONNET}, low effort",
+        PART1_RULES,
+        partial(ask_sonnet, effort="low"),
+        2.00,
+        10.00,
+        best_paragraphs=True,
+        price_cached=0.10,
+        price_reranker=0.00038,  # one small GPU server at 1 million questions a month, an estimate
+    ),
     "2": Part(
         f"{INKLING}, medium effort", PART2_RULES, partial(ask_open_model, open_inkling), 0.19, 1.50, 14
     ),

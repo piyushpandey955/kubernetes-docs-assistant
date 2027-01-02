@@ -38,6 +38,24 @@ def read(version, file):
         return f.read()
 
 
+def newest_place(passage):
+    """Return the version, file, start and end of a passage, in its newest version."""
+    places = [place.split("|") for place in passage["places"]]
+    version, file, start, end = min(places, key=lambda place: VERSIONS.index(place[0]))
+    return version, file, int(start), int(end)
+
+
+def numbered_lines(passage):
+    """Return the lines of a passage from the docs file, each with its line number there.
+
+    For example {36: "A ConfigMap is not designed to ...", 37: "ConfigMap cannot exceed ..."}.
+    """
+    version, file, start, end = newest_place(passage)
+    text = read(version, file)
+    first = text.count("\n", 0, start) + 1  # line breaks before the passage, plus one
+    return dict(enumerate(text[start:end].rstrip().split("\n"), first))
+
+
 def clean_heading(text):
     """Remove website codes from a heading, so only the words are left."""
     text = re.sub(r"\{#.*?\}", "", text)
